@@ -1,5 +1,6 @@
 /* === zmienne === */
 :root {
+  --navy-dark: #0a1a2e;
   --navy: #102640;
   --navy-light: #152f4e;
   --navy-lighter: #1a3a5e;
@@ -196,7 +197,7 @@ img {
 
 /* === blok kodu === */
 .code-block {
-  background-color: #0a1a2e;
+  background-color: var(--navy-dark);
   border: 1px solid var(--navy-lighter);
   border-radius: 6px;
   padding: 1rem 1.25rem;
