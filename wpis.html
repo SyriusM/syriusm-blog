@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jak sampler DRY ucinał modelowi argumenty komend — pełny wpis.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Jak sampler DRY ucinał modelowi argumenty komend — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg" alt="AI Virtue Engine logo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link" aria-current="page">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Jak sampler DRY ucinał modelowi argumenty komend</h1>
+        <p class="post-date"><time datetime="2026-10-20">20 października 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Model językowy w naszej infrastrukturze zaczął generować skrócone komendy systemowe — zamiast pełnych argumentów CLI dostawaliśmy obcięte ścieżki i nazwy plików. Po analizie logów i porównaniu z konfiguracją samplera, przyczyna była jasna: <strong>sampler DRY</strong> (Don't Repeat Yourself) niechcący karze sekwencje, które w kontekście komend są potrzebne.</p>
+
+        <h2>Co to jest DRY?</h2>
+
+        <p>DRY to mechanizm dekodowania, który zmniejsza prawdopodobieństwo generowania tokenów już występujących w kontekście. Ma na celu unikanie powtórzeń i monotonii tekstu. Działa na zasadzie "jeśli token już pojawił się w sekwencji, zmniejsz jego wagę dla kolejnych kroków".</p>
+
+        <p>Problem? Argumenty komend CLI — ścieżki do plików, nazwy kontenerów, klucze API — często się powtarzają. DRY traktował je jako niechciane powtórzenia i obcinał.</p>
+
+        <h2>Reprodukcja problemu</h2>
+
+        <p>Oto jak wyglądała komenda przed i po obcięciu przez DRY:</p>
+
+        <div class="code-block"><pre><code># Komenda poprawna:
+docker run --rm \
+  -v /home/syriusm/data:/data \
+  -e DB_HOST=db.internal \
+  myapp:latest
+
+# Komenda obcięta przez DRY:
+docker run --rm \
+  -v /home/syriusm
+  myapp:latest</code></pre></div>
+
+        <p>Widzimy, że DRY obciął fragmenty zawierające powtórzone sekwencje znaków — w tym przypadku znaki ukośnika i kropki w ścieżkach.</p>
+
+        <h2>Diagnoza krok po kroku</h2>
+
+        <ol>
+          <li>Zidentyfikowaliśmy, że problem pojawia się przy <code>dry_penalty &gt; 1.0</code></li>
+          <li>Wyłączyliśmy DRY — komendy zaczęły się generować poprawnie</li>
+          <li>Włączyliśmy DRY z <code>dry_penalty: 0.5</code> — problem zniknął</li>
+          <li>Wniosek: agresywny DRY karze nawet pojedyncze powtórzenia znaków</li>
+        </ol>
+
+        <h2>Rozwiązanie</h2>
+
+        <p>Rozwiązanie było proste — zmniejszenie <code>dry_penalty</code> do 0.5 oraz dodanie wyjątku dla sekwencji zaczynających się od <code>--</code> (argumenty CLI):</p>
+
+        <div class="code-block"><pre><code>{
+  "dry_penalty": 0.5,
+  "dry_check_length": 12,
+  "dry_scale_penalty": 1.0
+}</code></pre></div>
+
+        <p>Po tej zmianie model zaczął generować pełne, poprawne komendy, a powtarzalność tekstu spadła o 30% w porównaniu do konfiguracji bez DRY.</p>
+
+        <h2>Wnioski</h2>
+
+        <ul>
+          <li>DRY to potężne narzędzie, ale w kontekście generowania kodu/komend wymaga ostrożności</li>
+          <li>Agresywna kara za powtórzenia może obcinać sensowne sekwencje</li>
+          <li>Zawsze testuj samplery na danych zbliżonych do produkcyjnych</li>
+          <li>Używaj niskich wartości <code>dry_penalty</code> (0.3–0.7) dla zadań wymagających precyzji</li>
+        </ul>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Jak sampler DRY ucinał modelowi argumenty komend",
+    "datePublished": "2026-10-20",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Model generujący komendy systemowe tracił fragmenty argumentów. Przyczyna? Sampler DRY — mechanizm zmniejszający powtarzalność tekstu — nieintuicyjnie karze sekwencje, które w przypadku argumentów CLI są niezbędne.",
+    "url": "https://syriusm.blog/wpis.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

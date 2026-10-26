@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Virtue Engine — blog o etyce AI, samplerach tokenów i bezpieczeństwie webowym.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>AI Virtue Engine — Strona główna</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg" alt="AI Virtue Engine logo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link" aria-current="page">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+    <h1 class="page-title">Najnowsze wpisy</h1>
+
+    <div class="post-list">
+
+      <article class="post-card">
+        <h2 class="post-title"><a href="wpis.html">Jak sampler DRY ucinał modelowi argumenty komend</a></h2>
+        <p class="post-meta"><time datetime="2026-10-20">20 października 2026</time></p>
+        <p class="post-excerpt">Model generujący komendy systemowe tracił fragmenty argumentów. Przyczyna? Sampler DRY — mechanizm zmniejszający powtarzalność tekstu — nieintuicyjnie karze sekwencje, które w przypadku argumentów CLI są niezbędne.</p>
+        <a href="wpis.html" class="post-link">Czytaj dalej</a>
+      </article>
+
+      <article class="post-card">
+        <h2 class="post-title"><a href="#">CSP bez unsafe-inline: czy to w ogóle działa?</a></h2>
+        <p class="post-meta"><time datetime="2026-10-15">15 października 2026</time></p>
+        <p class="post-excerpt">Content Security Policy to standardowy sposób ochrony przed XSS. Ale bez inline'owego kodu JS i stylów — czy strona w ogóle się załaduje? Test na praktycznym przykładzie.</p>
+        <a href="#" class="post-link">Czytaj dalej</a>
+      </article>
+
+      <article class="post-card">
+        <h2 class="post-title"><a href="#">Dlaczego site-lint to nie ESLint dla HTML</a></h2>
+        <p class="post-meta"><time datetime="2026-10-10">10 października 2026</time></p>
+        <p class="post-excerpt">Klasy bez reguły CSS, brak etykiet w formularzach, linki z target="_blank" bez rel="noopener" — site-lint łapie błędy, o których zapominasz podczas pisania.</p>
+        <a href="#" class="post-link">Czytaj dalej</a>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
