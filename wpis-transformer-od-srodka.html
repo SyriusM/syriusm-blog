@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jak działa transformer, wyjaśnione na prawdziwych flagach llama.cpp: kontekst i pamięć KV, kwantyzacja q4_0, eksperci MoE, sampling i błąd DRY, spekulacja ngram, tokenizacja i cyrylickie homoglify.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Transformer od środka, wyjaśniony na moich flagach llama.cpp — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg" alt="AI Virtue Engine logo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Transformer od środka, wyjaśniony na moich flagach llama.cpp</h1>
+        <p class="post-date"><time datetime="2026-10-29">29 października 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Większość tekstów o tym, „jak działa ChatGPT”, zaczyna się od wzorów i kończy na wzorach. Ja poszedłem od drugiej strony. Od końca września stroiłem lokalne modele na karcie RTX 3080 z 10 GB pamięci i każda flaga w linii poleceń <code>llama-server</code> zmuszała mnie do zrozumienia jednego kawałka transformera. Bez tego nie dało się zgadnąć, czemu coś się nie mieści, zwalnia albo psuje.</p>
+
+        <p>Ten wpis to taka mapa: jeden mechanizm, jedna flaga, jeden prawdziwy pomiar. Liczby pochodzą z moich notatek, nie z dokumentacji.</p>
+
+        <h2>1. Tokeny: model nie widzi liter</h2>
+
+        <p>Zanim tekst trafi do modelu, tokenizer tnie go na kawałki, czyli tokeny. Token to często całe słowo, czasem jego fragment, czasem jedna litera. Model operuje wyłącznie na numerach tokenów. Słowo „trade” to dla niego jeden numer z długiej listy, a nie pięć liter.</p>
+
+        <p>Przekonałem się o tym boleśnie. Qwen pisał ścieżki do plików, które wyglądały poprawnie, a mimo to „plik nie istniał”. Okazało się, że w słowie <code>tradе</code> ostatnia litera była cyrylicką „е”, a nie łacińską „e”. Dla oka to ten sam znak, ale dla tokenizera zupełnie inny token. Model nie „widzi” kształtu litery, więc nie zauważy pomyłki, której człowiek też nie zauważy.</p>
+
+        <p>Próbowałem zablokować wszystkie tokeny cyrylicy i pisma CJK (było ich 84 980) flagą <code>-l</code> (logit bias). Nie zadziałało, bo ta wersja llama.cpp brała tylko ostatnią flagę <code>-l</code>, a lista po przecinkach miała ~935 KB i przekraczała limit 128 KB na argument. Wycofałem to. Lekcja: tokenizacja to nie szczegół implementacji, tylko granica tego, co model w ogóle może zauważyć.</p>
+
+        <h2>2. Uwaga i kontekst: czemu długa rozmowa kosztuje pamięć</h2>
+
+        <p>Sercem transformera jest mechanizm <em>uwagi</em> (attention). Dla każdego nowego tokenu model zadaje pytanie: „które z poprzednich tokenów są teraz ważne?”. Każdy token ma trzy wektory: zapytanie (Q), klucz (K) i wartość (V). Zapytanie nowego tokenu porównuje się z kluczami wszystkich poprzednich, a wynik decyduje, ile z ich wartości wziąć.</p>
+
+        <p>Z tego wynika rzecz praktyczna. Żeby nie liczyć wszystkiego od nowa przy każdym słowie, serwer trzyma klucze i wartości poprzednich tokenów w pamięci. To jest <strong>KV cache</strong>. Rośnie liniowo z długością kontekstu, w każdej warstwie modelu. Dlatego flaga <code>-c 131072</code> (128 tysięcy tokenów kontekstu) to nie tylko liczba w configu, ale gigabajty zarezerwowanej pamięci karty.</p>
+
+        <p>Mój przykład: model 9B z obsługą obrazów działał na 128k kontekstu, ale padał, gdy dostawał obrazek. Do przetworzenia obrazu potrzebny był dodatkowy bufor projektora (mmproj) i brakowało dokładnie 248 MiB. Zmniejszyłem kontekst do 98 304 tokenów i obrazki zaczęły działać, a karta była zajęta w ~9,4 GB. Kontekst i wszystko inne walczą o te same 10 GB.</p>
+
+        <p>Druga lekcja z kontekstu dotyczyła <em>slotów</em>. llama-server domyślnie dzieli kontekst na 4 równoległe sloty. Przy 65k kontekstu każdy slot dostawał tylko ułamek, więc dwa prompty po ~40k tokenów naraz kończyły się błędem „Context size has been exceeded” i pętlą ponowień. Flaga <code>-np 1</code> (jeden slot, cały kontekst dla jednej rozmowy) rozwiązała problem.</p>
+
+        <h2>3. Kwantyzacja KV cache: q4_0 prawie za darmo</h2>
+
+        <p>Skoro KV cache zajmuje tyle miejsca, można go ścisnąć. Normalnie każda liczba w kluczach i wartościach zajmuje 16 bitów. Flagi <code>-ctk q4_0 -ctv q4_0</code> zapisują je w około 4 bitach, z jedną wspólną skalą na blok liczb.</p>
+
+        <p>Bałem się, że model zgłupieje. Zmierzyłem to perpleksją (PPL), czyli miarą tego, jak bardzo model jest „zaskoczony” prawdziwym tekstem. Niższa jest lepsza. Wynik: <strong>+0,12% PPL</strong>, czyli różnica w granicach szumu. Za to zwolniona pamięć pozwoliła dać więcej miejsca na cache ekspertów (o nich zaraz), przy tym samym zużyciu VRAM 9409 MiB. Generowanie przyspieszyło o 2–10%.</p>
+
+        <p>Czemu tak mało kosztuje? Uwaga sprawdza, które tokeny są ważne, a do tego wystarcza przybliżony kierunek wektora. Sama precyzja wag modelu jest dużo ważniejsza niż precyzja tego, co model zapamiętał po drodze. Mimo to zawsze podaję procent straty, bo „prawie za darmo” to nie to samo co „za darmo”.</p>
+
+        <h2>4. MoE: 35 miliardów parametrów, z czego pracuje 3</h2>
+
+        <p>Zwykły transformer w każdej warstwie ma blok „feed-forward”, przez który przechodzi każdy token. W architekturze <strong>Mixture of Experts</strong> (MoE) zamiast jednego bloku jest wielu „ekspertów”, a mały router dla każdego tokenu wybiera tylko kilku z nich.</p>
+
+        <p>Mój główny model to Qwen3.6-35B-A3B. Nazwa mówi wszystko: 35 miliardów parametrów łącznie, ale ~3 miliardy aktywne na token (A3B). Wszystkie wagi muszą gdzieś leżeć, ale przy każdym tokenie liczy się tylko mała część.</p>
+
+        <p>To otwiera trik, dzięki któremu ten model w ogóle działa na 10 GB. Flaga <code>--cpu-moe</code> zostawia ekspertów w zwykłym RAM-ie, a na karcie są tylko części wspólne: uwaga, embeddingi i KV cache. Do tego <code>--moe-cache-mib</code> trzyma na karcie najczęściej używanych ekspertów. Router ma swoje ulubione ścieżki, więc cache trafia zaskakująco często.</p>
+
+        <p>Efekt: z ~31 tok/s przy starym ustawieniu (część warstw na CPU) do ~90–120 tok/s w czacie. Ale ta architektura ma swoją cenę. Eksperci w RAM-ie muszą tam <em>zostać</em>. Gdy system wypychał ich do swapu albo gra zabierała pamięć, prędkość spadała do 2–5 tok/s. Pomogło dopiero ustawienie <code>MemoryLow</code> w cgroups na całej ścieżce aż do <code>user.slice</code> i <code>MemorySwapMax=0</code>. To dobry przykład tego, że wiedza o modelu przenosi się na wiedzę o systemie operacyjnym.</p>
+
+        <h2>5. Sampling: skąd się bierze następne słowo</h2>
+
+        <p>Na końcu każdego kroku model nie zwraca słowa, tylko rozkład prawdopodobieństwa po wszystkich tokenach słownika. Wybór jednego z nich to <em>sampling</em>. Temperatura spłaszcza albo wyostrza ten rozkład, top-p i top-k obcinają mało prawdopodobny ogon, a kary za powtórzenia zmniejszają szanse tokenów, które już padły.</p>
+
+        <p>Jedna z takich kar, <strong>DRY</strong> („Don't Repeat Yourself”), kosztowała mnie dziesięć dni (od 10 do 20 października). Modele „ucinały argumenty”: ścieżka w komendzie <code>cp</code> urywała się w połowie albo zmieniała. Dopiero test z jednym prostym zadaniem pokazał prawdę. DRY karze dosłowne powtarzanie sekwencji dłuższych niż kilka tokenów (u mnie <code>allowed-length 8</code>). A przepisanie długiej ścieżki z kontekstu to właśnie dosłowne powtórzenie. Sampler zmuszał model, żeby w połowie ścieżki „wymyślił coś innego”.</p>
+
+        <p>Wynik pomiaru: z DRY 0/8 poprawnych komend dla 9B i 0/6 dla 35B. Po <code>--dry-multiplier 0</code> było 8/8 i 6/6. Wniosek: sampling to nie dekoracja. Ustawienia dobre do pisania opowiadań potrafią zniszczyć pracę z kodem, gdzie dosłowność jest zaletą.</p>
+
+        <p>Podobnie z temperaturą. Dla Gemmy obniżenie temperatury z domyślnego 1,0 do 0,6 podniosło wynik w zadaniach z 84% do 96%. Do burzy mózgów zostawiłem osobny wariant z wyższą temperaturą.</p>
+
+        <h2>6. Spekulacja: jak zgadywać szybciej, niż się liczy</h2>
+
+        <p>Transformer generuje tokeny po jednym, a każdy wymaga przejścia przez cały model. Ale sprawdzenie kilku tokenów naraz kosztuje prawie tyle samo, co wygenerowanie jednego, bo karta liczy je równolegle. Na tym opiera się <strong>dekodowanie spekulatywne</strong>: coś taniego zgaduje kilka następnych tokenów, a duży model jednym przejściem sprawdza, ile z nich się zgadza. Trafione zostają za darmo.</p>
+
+        <p>Testowałem dwa źródła zgadywania. <strong>MTP</strong> (multi-token prediction) to dodatkowa mała warstwa w samym modelu, która przewiduje kolejne tokeny. Dawała tylko ~2% w czacie i zabierała ~1 GB VRAM. <strong>ngram</strong> (<code>--spec-type ngram-mod</code>) szuka po prostu w dotychczasowym tekście miejsca, gdzie występował ten sam ciąg, i proponuje to, co szło dalej. Nie zabiera pamięci karty.</p>
+
+        <p>Przy czacie ngram niewiele zmienia, bo rozmowa rzadko się powtarza. Ale przy przepisywaniu kodu model w kółko powtarza fragmenty, które ma już w kontekście. Tam przepisywanie przyspieszyło z <strong>~40 do ~140 tok/s</strong>, a w 9B nawet do ~650 tok/s. Zwolniona pamięć po MTP poszła na większy cache ekspertów.</p>
+
+        <p>Ciekawostka: przy MoE zgadywanie większej liczby tokenów naraz (n-max 3 zamiast 2) było <em>wolniejsze</em>. Każdy zgadywany token może wymagać innych ekspertów, więc „tanie sprawdzenie” przestaje być tanie.</p>
+
+        <h2>Czego się nauczyłem</h2>
+
+        <p>Każdy z tych mechanizmów znałem wcześniej ze slajdów. Ale dopiero gdy coś przestało się mieścić, zwolniło albo zaczęło psuć ścieżki, musiałem zrozumieć, co się dzieje w środku. Z perspektywy czasu widzę, że wszystkie te problemy sprowadzają się do kilku pytań:</p>
+
+        <ul>
+          <li><strong>Co model widzi?</strong> Tokeny, nie litery. Stąd homoglify.</li>
+          <li><strong>Co model pamięta?</strong> KV cache. Stąd koszt kontekstu i sens kwantyzacji q4_0.</li>
+          <li><strong>Co model liczy?</strong> Przy MoE tylko część wag. Stąd <code>--cpu-moe</code> i cache ekspertów.</li>
+          <li><strong>Jak model wybiera?</strong> Sampling. Stąd błąd DRY.</li>
+          <li><strong>Jak przyspieszyć bez zmiany wyniku?</strong> Spekulacja. Stąd ngram.</li>
+        </ul>
+
+        <p>Najważniejsza lekcja jest jednak inna niż techniczna. Żaden z tych wniosków nie przyszedł z czytania. Każdy przyszedł z pomiaru, który pokazał coś innego, niż się spodziewałem. O tym, jak sprawdzam modele skryptem, a nie ich słowami, pisałem we wpisie <a href="wpis-9b-35b.html">9B kontra 35B na 10 GB VRAM</a>, a o tym, jak pamięć RAM wpływa na prędkość, we wpisie <a href="wpis-ram-cgroups.html">o cgroups</a>.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Transformer od środka, wyjaśniony na moich flagach llama.cpp",
+    "datePublished": "2026-10-29",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Tokenizacja i homoglify, uwaga i KV cache, kwantyzacja q4_0 (+0,12% PPL), MoE z --cpu-moe, sampling i błąd DRY (0/8 → 8/8), spekulacja ngram (~40 → ~140 tok/s) na RTX 3080 10 GB.",
+    "url": "https://syriusm.blog/wpis-transformer-od-srodka.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
