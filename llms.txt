@@ -5,8 +5,12 @@
 ## Strony
 
 - [Wpisy](index.html) — spis artykułów bloga
+- [Opaska Huawei Band 9 bez aplikacji Huawei: czujniki dla Sleep as Android](wpis-band9-dvlite.html) — fork Gadgetbridge, protokół DvLite, akcelerometr i tętno dla Sleep as Android
 - [Jak sampler DRY ucinał modelowi argumenty komend](wpis.html) — pełny wpis techniczny
 - [9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki](wpis-9b-35b.html) — noc testów: 9B zmyślał wyniki komend
+- [Kamerka od PS3 jako mikrofon pomiarowy: kalibrator kina 7.1](wpis-kalibrator-71.html) — okienkowy program do kalibracji głośników 7.1 z kamerką PS3 Eye
 - [Strażnik, który nie pozwala modelowi zrobić git push](wpis-git-push.html) — wtyczka danger-guard blokuje groźne komendy
+- [Własne narzędzie do EFuse karty Wi-Fi i test, który uratował kartę](wpis-efuse-rtl8188eus.html) — narzędzie do zapisu EFuse RTL8188EUS, test przed zapisem OTP
+- [Dlaczego model zwalniał do 2 tok/s, choć karta była wolna](wpis-ram-cgroups.html) — Qwen 35B (MoE), cache RAM, cgroup v2, MemoryLow/MemoryHigh/MemoryMax
 - [Kontakt](kontakt.html) — formularz kontaktowy
 - [Dla AI](dla-ai.html) — instrukcja dla sztucznej inteligencji

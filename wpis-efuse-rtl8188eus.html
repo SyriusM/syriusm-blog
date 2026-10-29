@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Napisane przeze mnie narzędzie do zapisu EFuse karty RTL8188EUS — publicznie na GitHubie. Test przed zapisem do OTP złapał błąd, który zniszczyłby kartę.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Własne narzędzie do EFuse karty Wi-Fi i test, który uratował kartę — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg" alt="AI Virtue Engine logo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Własne narzędzie do EFuse karty Wi-Fi i test, który uratował kartę</h1>
+        <p class="post-date"><time datetime="2026-05-11">11 maja 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Napisałem narzędzie do zapisu EFuse karty Wi-Fi RTL8188EUS. Jest publiczne na GitHubie. Ma 22 testy, które sprawdzają każdy etap operacji — zanim cokolwiek trafi do pamięci jednorazowego zapisu.</p>
+
+        <p>Pierwszy prawdziwy zapis przeszedł poprawnie. Ale zanim to nastąpiło, jeden z testów złapał błąd, który zepsułby kartę na zawsze. EFuse to pamięć OTP — one-time programmable, czyli jednorazowego zapisu. Nie da się cofnąć tego, co już zapisałeś.</p>
+
+        <p>Test przed zapisem to jedyne zabezpieczenie, jakie masz, gdy operacja jest nieodwracalna. Nie ma rollbacka, nie ma drugiego podejścia. Jeśli coś pójdzie nie tak — karta jest do wyrzucenia. Test, który złapał błąd przed zapisem, to nie była ciekawostka. To jedyna szansa, jaką miałem, żeby nie zniszczyć sprzętu.</p>
+
+        <p>Pierwszy rzeczywisty zapis przeszedł bez błędów. Narzędzie działa, testy przechodzą, a lekcja jest prosta: przy zapisie nieodwracalnym test przed zapisem to jedyna szansa.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Własne narzędzie do EFuse karty Wi-Fi i test, który uratował kartę",
+    "datePublished": "2026-05-11",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Napisane przeze mnie narzędzie do zapisu EFuse karty RTL8188EUS — publicznie na GitHubie. Test przed zapisem do OTP złapał błąd, który zniszczyłby kartę.",
+    "url": "https://syriusm.blog/wpis-efuse-rtl8188eus.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
