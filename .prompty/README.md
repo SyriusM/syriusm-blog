@@ -7,3 +7,4 @@ Do kroków z wyglądem lepszy agent z obrazami: --agent vision_coder -m llama-qw
 Po każdym kroku: git diff (przeczytaj), ~/bin/site-lint . , dopiero potem git commit.
 Złe? git checkout -- style.css i uruchom jeszcze raz.
 Wisi? Gdy kilka minut brak zmian w git status, sprawdź nvidia-smi. Karta 0% = przerwij (ctrl+c) i uruchom jeszcze raz.
+- Gdy w logu jest „ConnectionRefused”: inny model zajął kartę (np. Bonsai, trening AFK). Uruchom krok jeszcze raz, najlepiej z `--agent coder -m vllm-local/Qwen/Qwen3.6-35B-A3B`.
