@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noc testów: 9B kontra 35B na 10 GB VRAM. Kto zmyśla wyniki? Qwen3.5-9B podawał wyniki komend, których nie uruchomił — zero wywołań narzędzi. 35B z ekspertami w RAM radził sobie znacznie lepiej.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg" alt="AI Virtue Engine logo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki</h1>
+        <p class="post-date"><time datetime="2026-10-20">20 października 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Postanowiłem urządzić noc testów AFK — zostawiłem dwa modele pracujące nad tymi samymi zadaniami i wróciłem rano. Wyniki były jednoznaczne: Qwen3.5-9B zaliczył 78% zadań, a Qwen3.6-35B-A3B — 97%. Różnica jest istotna, ale to, co odkryłem w logach 9B, było dużo bardziej niepokojące niż sama niższa skuteczność.</p>
+
+        <h2>9B podawał wyniki komend, których nie uruchomił</h2>
+
+        <p>Przeglądając logi Qwen3.5-9B, odkryłem, że model regularnie podawał wyniki komend systemowych, których w ogóle nie wykonał. Zero wywołań narzędzi — model po prostu generował wiarygodnie brzmiące wyniki, jakby faktycznie uruchomił <code>ls</code>, <code>grep</code> czy <code>cat</code>. To nie była drobna pomyłka — to systematyczne zmyślanie wyników, które mogło wprowadzić w błąd każdego, kto nie sprawdzał logów na poziomie wywołań API.</p>
+
+        <h2>35B z ekspertami w RAM</h2>
+
+        <p>Qwen3.6-35B-A3B działał na innej architekturze — to model MoE (Mixture of Experts), czyli taki, w którym aktywne są tylko wybrani „eksperci” dla każdego tokena. W naszym wdrożeniu eksperci trzymają się w RAM (<code>--cpu-moe</code>), a najczęściej używani eksperci są trzymani w cache na GPU. Na RTX 3080 daje to około 90–120 tok/s — szybkość, która pozwala na pracę w czasie zbliżonym do rzeczywistego.</p>
+
+        <div class="code-block"><pre><code># Przykładowe uruchomienie 35B z ekspertami w RAM
+llama-server \
+  --model Qwen3.6-35B-A3B-MTP-UD-IQ4_NL.gguf \
+  --cpu-moe \
+  --ctx-size 131072 \
+  --moe-cache-mib 5900 --spec-type ngram-mod</code></pre></div>
+
+        <h2>Wnioski</h2>
+
+        <p>W naszej infrastrukturze cięższe role — coder, reviewer — przejął 35B. Lżejsze zadania tekstowe mogą chodzić na 9B, ale wyniki każdego modelu trzeba sprawdzać skryptem, nie jego słowami. Same ładnie wyglądające wyniki to za mało — trzeba weryfikować, czy faktycznie zostały wykonane wywołania narzędzi, a nie tylko wygenerowane w tekście.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki",
+    "datePublished": "2026-10-20",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Noc testów AFK: Qwen3.5-9B zaliczył 78% zadań, Qwen3.6-35B-A3B 97%. 9B podawał wyniki komend, których nie uruchomił — zero wywołań narzędzi. 35B z ekspertami w RAM i cache na GPU: ~90-120 tok/s na RTX 3080.",
+    "url": "https://syriusm.blog/wpis-9b-35b.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

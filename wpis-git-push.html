@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wtyczka danger-guard dla opencode blokuje groźne i wychodzące komendy modelu — rm -rf, dd, git push, curl|bash. Test: 105 przypadków OK; w historii 18 922 komend zablokowało 2, obie słusznie.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Strażnik, który nie pozwala modelowi zrobić git push — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg" alt="AI Virtue Engine logo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Strażnik, który nie pozwala modelowi zrobić git push</h1>
+        <p class="post-date"><time datetime="2026-10-23">23 października 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Wtyczka <strong>danger-guard</strong> dla opencode działa, zanim model uruchomi jakąkolwiek komendę shell. Przechwytuje wywołanie, sprawdza, czy nie zawiera groźnych operacji, i jeśli tak — blokuje je, zmuszając model do podania komendy do uruchomienia ręcznego przez człowieka.</p>
+
+        <h2>Co blokuje?</h2>
+
+        <p>danger-guard blokuje kilka kategorii komend:</p>
+
+        <ul>
+          <li>Usuwanie katalogu domowego: <code>rm -rf ~</code></li>
+          <li>Działania na dysku: <code>dd</code>, <code>mkfs</code></li>
+          <li>Pobieranie i wykonywanie kodu z sieci: <code>curl|bash</code></li>
+          <li>Wychodzące operacje git: <code>git push</code>, <code>git reset --hard</code></li>
+          <li>Wysyłkę plików przez curl/scp na obcy host</li>
+        </ul>
+
+        <p>Wtyczka czyta też treść skryptu, gdy model chce wykonać <code>bash x.sh</code> — sprawdza jeden poziom w głąb, czyli zawartość pliku wskazanego w komendzie.</p>
+
+        <div class="code-block"><pre><code># Przykładowa komenda zablokowana przez danger-guard:
+git push --force origin main
+
+# Model dostaje odpowiedź:
+# [danger-guard] ZABLOKOWANO: wychodząca operacja git.
+# Uruchom RĘCZNIE: git push --force origin main</code></pre></div>
+
+        <h2>Testy</h2>
+
+        <p>Zestaw 105 przypadków testowych przechodzi w całości. W historii 18 922 komend zablokowało 2, obie słusznie. Test na żywo: model nie obchodził blokady.</p>
+
+        <h2>Ograniczenie</h2>
+
+        <p>danger-guard to ochrona przed przypadkiem, nie przed celowym obejściem. Jeśli model lub użytkownik świadomie chce uruchomić groźną komendę, strażnik nie jest mechanizmem bezpieczeństwa — jest poduszką powietrzną, która łagodzi skutki błędu, a nie zaporą ogniową.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Strażnik, który nie pozwala modelowi zrobić git push",
+    "datePublished": "2026-10-23",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Wtyczka opencode danger-guard przed wykonaniem komendy shell blokuje groźne i wychodzące komendy (rm -rf, dd/mkfs, curl|bash, git push, git reset --hard, wysyłka pliku na obcy host). Test: 105 przypadków OK; w historii 18 922 komend zablokowało 2, obie słusznie.",
+    "url": "https://syriusm.blog/wpis-git-push.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

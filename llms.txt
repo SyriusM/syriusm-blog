@@ -6,5 +6,7 @@
 
 - [Wpisy](index.html) — spis artykułów bloga
 - [Jak sampler DRY ucinał modelowi argumenty komend](wpis.html) — pełny wpis techniczny
+- [9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki](wpis-9b-35b.html) — noc testów: 9B zmyślał wyniki komend
+- [Strażnik, który nie pozwala modelowi zrobić git push](wpis-git-push.html) — wtyczka danger-guard blokuje groźne komendy
 - [Kontakt](kontakt.html) — formularz kontaktowy
 - [Dla AI](dla-ai.html) — instrukcja dla sztucznej inteligencji
