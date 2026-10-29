@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+  <title>AI Virtue Engine</title>
+  <link>https://syriusm.blog/</link>
+  <description>Notatki z domowego laboratorium lokalnych modeli AI.</description>
+  <language>pl</language>
+  <item>
+    <title>Transformer od środka, wyjaśniony na moich flagach llama.cpp</title>
+    <link>https://syriusm.blog/wpis-transformer-od-srodka.html</link>
+    <guid>https://syriusm.blog/wpis-transformer-od-srodka.html</guid>
+    <pubDate>Thu, 29 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Jak działa transformer, wyjaśnione na prawdziwych flagach llama.cpp: kontekst i pamięć KV, kwantyzacja q4_0, eksperci MoE, sampling i błąd DRY, spekulacja ngram, tokenizacja i cyrylickie homoglify.</description>
+  </item>
+  <item>
+    <title>Czy maszyna może mieć cnotę? Notatki z domowego laboratorium</title>
+    <link>https://syriusm.blog/wpis-cnota-maszyny.html</link>
+    <guid>https://syriusm.blog/wpis-cnota-maszyny.html</guid>
+    <pubDate>Thu, 29 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Esej: czy model językowy może mieć cnotę? Arystotelesowski złoty środek, model 9B, który zmyślał wyniki, strażnik danger-guard i błąd w danych Bielika — co z tego wynika w praktyce.</description>
+  </item>
+  <item>
+    <title>Opaska Huawei Band 9 bez aplikacji Huawei: czujniki dla Sleep as Android</title>
+    <link>https://syriusm.blog/wpis-band9-dvlite.html</link>
+    <guid>https://syriusm.blog/wpis-band9-dvlite.html</guid>
+    <pubDate>Thu, 29 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Opaska Huawei Band 9 bez aplikacji Huawei — czujniki dla Sleep as Android. Fork Gadgetbridge, rozpracowany protokół DvLite, tarcza wyciągnięta z logu Bluetooth.</description>
+  </item>
+  <item>
+    <title>Hotspot na balkon z „martwej" karty AR9271</title>
+    <link>https://syriusm.blog/wpis-hotspot-ar9271.html</link>
+    <guid>https://syriusm.blog/wpis-hotspot-ar9271.html</guid>
+    <pubDate>Fri, 23 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Karta USB Wi-Fi z układem AR9271, uchodząca za martwą, działa jako punkt dostępowy wlan_ap na kanale 6 z WPA3-SAE — 31 Mb/s na balkonie.</description>
+  </item>
+  <item>
+    <title>Strażnik, który nie pozwala modelowi zrobić git push</title>
+    <link>https://syriusm.blog/wpis-git-push.html</link>
+    <guid>https://syriusm.blog/wpis-git-push.html</guid>
+    <pubDate>Fri, 23 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Wtyczka danger-guard dla opencode blokuje groźne i wychodzące komendy modelu — rm -rf, dd, git push, curl|bash. Test: 105 przypadków OK; w historii 18 922 komend zablokowało 2, obie słusznie.</description>
+  </item>
+  <item>
+    <title>Dlaczego model zwalniał do 2 tok/s, choć karta była wolna</title>
+    <link>https://syriusm.blog/wpis-ram-cgroups.html</link>
+    <guid>https://syriusm.blog/wpis-ram-cgroups.html</guid>
+    <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Qwen 35B (MoE) trzyma ekspertów w RAM, a domyślny cache promptów llama.cpp wypychał wagi z pamięci — model spadał do 2–5 tok/s. Poprawka: --cache-ram 2048, MemoryHigh/MemoryMax w systemd, MemoryLow na całej ścieżce cgroup.</description>
+  </item>
+  <item>
+    <title>Jak sampler DRY ucinał modelowi argumenty komend</title>
+    <link>https://syriusm.blog/wpis.html</link>
+    <guid>https://syriusm.blog/wpis.html</guid>
+    <pubDate>Tue, 20 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Jak sampler DRY ucinał modelowi argumenty komend — pełny wpis.</description>
+  </item>
+  <item>
+    <title>9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki</title>
+    <link>https://syriusm.blog/wpis-9b-35b.html</link>
+    <guid>https://syriusm.blog/wpis-9b-35b.html</guid>
+    <pubDate>Tue, 20 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Noc testów: 9B kontra 35B na 10 GB VRAM. Kto zmyśla wyniki? Qwen3.5-9B podawał wyniki komend, których nie uruchomił — zero wywołań narzędzi. 35B z ekspertami w RAM radził sobie znacznie lepiej.</description>
+  </item>
+  <item>
+    <title>Kamerka od PS3 jako mikrofon pomiarowy: kalibrator kina 7.1</title>
+    <link>https://syriusm.blog/wpis-kalibrator-71.html</link>
+    <guid>https://syriusm.blog/wpis-kalibrator-71.html</guid>
+    <pubDate>Tue, 06 Oct 2026 12:00:00 +0000</pubDate>
+    <description>Okienkowy program do kalibracji głośników 7.1 z mikrofonem pomiarowym z kamerki PS3 Eye — 26 testów, limitery z pomiaru zniekształceń, program sam znalazł błąd ustawienia.</description>
+  </item>
+  <item>
+    <title>Własny model na bazie Bielika: od v1 do cnót bez nazywania</title>
+    <link>https://syriusm.blog/wpis-bielik-v1-v5.html</link>
+    <guid>https://syriusm.blog/wpis-bielik-v1-v5.html</guid>
+    <pubDate>Tue, 26 May 2026 12:00:00 +0000</pubDate>
+    <description>Bielik-mateusz v1→v5, audyt zbioru DPO (84 unikalne pytania na 3461 par), test A/B i cnoty v2: okazywać, nie nazywać.</description>
+  </item>
+  <item>
+    <title>Zrzut firmware'u klawiatury Aula F2090</title>
+    <link>https://syriusm.blog/wpis-aula-f2090.html</link>
+    <guid>https://syriusm.blog/wpis-aula-f2090.html</guid>
+    <pubDate>Fri, 22 May 2026 12:00:00 +0000</pubDate>
+    <description>Rozpracowałem protokół ISP klawiatury Aula F2090 i zrzuciłem cały firmware — 30 stron, 0 błędów odczytu. Kopia zanim spróbuję wgrać własny firmware.</description>
+  </item>
+  <item>
+    <title>Własne narzędzie do EFuse karty Wi-Fi i test, który uratował kartę</title>
+    <link>https://syriusm.blog/wpis-efuse-rtl8188eus.html</link>
+    <guid>https://syriusm.blog/wpis-efuse-rtl8188eus.html</guid>
+    <pubDate>Mon, 11 May 2026 12:00:00 +0000</pubDate>
+    <description>Napisane przeze mnie narzędzie do zapisu EFuse karty RTL8188EUS — publicznie na GitHubie. Test przed zapisem do OTP złapał błąd, który zniszczyłby kartę.</description>
+  </item>
+</channel>
+</rss>
