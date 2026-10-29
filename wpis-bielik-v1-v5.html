@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Między 23 a 26 maja 2026 wytrenowałem własny model językowy na bazie Bielika — Bielik-mateusz, w 5 wersjach v1→v5. Wersja v3 zachowywała się dziwnie: 40% przykładów nie miało odpowiedzi, więc model uczył się milczeć.">
+  <meta name="description" content="Od wersji v1 do cnót bez nazywania — historia trenowania modelu Bielik-mateusz.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
-  <title>Własny model na bazie Bielika: wersje v1→v5 — AI Virtue Engine</title>
+  <title>Własny model na bazie Bielika: od v1 do cnót bez nazywania — AI Virtue Engine</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,19 +27,47 @@
 
     <article>
       <header class="post-header">
-        <h1 class="page-title post-title">Własny model na bazie Bielika: wersje v1→v5</h1>
+        <h1 class="page-title post-title">Własny model na bazie Bielika: od v1 do cnót bez nazywania</h1>
         <p class="post-date"><time datetime="2026-05-26">26 maja 2026</time></p>
       </header>
 
       <div class="post-body">
 
-        <p>Między 23 a 26 maja 2026 roku wytrenowałem własny model językowy na bazie polskiego Bielika. Nazwałem go Bielik-mateusz i powstał w pięciu wersjach, od v1 do v5. Całą drogę przeszedłem sam: od zbierania danych, przez trening, konwersję pliku do formatu GGUF, aż po uruchomienie w Ollamie.</p>
+        <p>W maju 2026 roku podjąłem wyzwanie stworzenia własnego modelu językowego. Od 23 do 26 maja 2026 wytrenowałem Bielik-mateusz w wersjach v1→v5 na bazie polskiego Bielika. Cały proces przeprowadziłem samodzielnie: od zbierania danych i treningu, przez konwersję do GGUF, aż po uruchomienie w środowisku Ollama.</p>
 
-        <p>Wersja v3 zachowywała się dziwnie. Przyczyna nie była w ustawieniach treningu, ale w danych — około 40% przykładów nie miało odpowiedzi. Model uczył się więc, że na pytanie można nie odpowiedzieć. Naprawiłem dane, a nie parametry treningu.</p>
+        <p>Proces ten nie był wolny od trudności technicznych. Ostatnim etapem treningu było zastosowanie metody DPO, wykorzystującej pary odpowiedzi: lepszą oraz gorszą. Wersja v3 pokazała jednak poważny problem w jakości danych — około 40% przykładów nie posiadało odpowiedzi, co sprawiło, że model uczył się, że można po prostu nie odpowiadać na pytania. Ten błąd został naprawiony poprzez poprawę zbioru danych.</p>
 
-        <p>Najważniejszy wniosek z tego eksperymentu jest prosty: model uczy się z przykładów, więc zanim zmienisz ustawienia, sprawdź dane. To, co podasz modelowi jako wzorzec, stanie się jego zachowaniem.</p>
+        <p>Kolejną lekcją była kwestia wywoływania narzędzi. W wersji v3 model wpadał w pętlę wywołań narzędzi, co zmuszało do rewizji podejścia. Ostatecznie w wersji v4 zrezygnowałem z wywoływania narzędzi przez Bielika.</p>
 
-        <p>Cała ta historia — od zbierania danych po dziwną wersję v3 — jest jedną z lekcji, które opisałem we wpisie <a href="wpis-cnota-maszyny.html">Czy maszyna może mieć cnotę? Notatki z domowego laboratorium</a>.</p>
+        <h2>Audyt danych DPO</h2>
+
+        <p>4 października 2026 roku przeprowadziłem szczegółowy audyt przygotowanego zbioru DPO. Wyniki były zaskakujące. Analiza wykazała, że w zbiorze liczącym 3461 par znajdowało się tylko 84 unikalne pytania. Jeden konkretny motyw powtórzono aż 584 razy, a 5 najczęstszych pytań stanowiło aż 63% całego zbioru.</p>
+
+        <p>Zauważyłem, że zbiór był zdominowany przez pytania pojęciowe, takie jak „Czym jest Pokora jako cnota SI?”. Z kolei pytania odnoszące się do prawdziwych, życiowych sytuacji, jak wstyd, kłótnia czy praca, stanowiły zaledwie 1 na 3461 przypadków. To obnażyło brak różnorodności w danych.</p>
+
+        <p>Dalsza analiza odpowiedzi wykazała niepokojący wzorzec. Odpowiedzi oznaczone jako „lepsze” były średnio 2,2 razy dłuższe od tych „gorszych” (393 vs 181 znaków), a w 55% z nich nazwa cnoty pojawiała się wielką literą. Wyciągnąłem z tego wniosek, że model mógł uczyć się jedynie schematu „pisz dłużej i nazywaj cnotę”, zamiast realnie „zachowywać się dobrze”.</p>
+
+        <p>Przeprowadziłem również test A/B na 12 pytaniach życiowych, aby sprawdzić, co tak naprawdę dzieje się w wagach modelu. Bez instrukcji systemowej mój model oraz oficjalny Bielik v3.0 brzmiały niemal tak samo jak zwykły asystent (0 z 12 nazwanych cnót). Dopiero po dodaniu instrukcji „persony” modele zaczęły nazywać cnoty: mój model uzyskał 6 z 12, a oficjalny 8 z 12. Wniosek jest jasny: cnoty nazywała instrukcja, a nie wytrenowane wagi.</p>
+
+        <h2>Budowa cnoty v2</h2>
+
+        <p>W dniach 4–5 października 2026 pracowałem nad nowym podejściem — wersją v2. Tym razem bazą był Bielik-11B-v3.0-Instruct. Postawiłem na sześć cnót: pokora, zrozumienie, współczucie, przebaczenie, waleczność oraz docenianie. Pytania przygotowałem w sposób sytuacyjny, nie wprost; celem było, aby odpowiedź okazywała cnotę, nie nazywając jej wprost. Trening odbywał się bez użycia instrukcji systemowej.</p>
+
+        <p>Do wygenerowania pytań wykorzystałem model Qwen 35B, który przygotował 673 pytania. Zastosowałem trzy filtry: dopasowanie, ocenę sędziego oraz tzw. „płaskość”, czyli sprawdzenie, czy odpowiedź faktycznie trafia w swoją cnotę. Na tym etapie zostało początkowo tylko 20 par.</p>
+
+        <p>W procesie filtrowania natrafiłem na błąd w moim autorskim skrypcie. Przy remisie punktów program wybierał przypadkową cnotę i liczył to jako chybienie. Po dokonaniu poprawki udało mi się wyselekcjonować 39 z 42 kandydatów, co ostatecznie zaowocowało zbiorem 59 par.</p>
+
+        <p>Nauczyłem się też unikać pułapki autoweryfikacji. Sprawdzanie zbioru tym samym sędzią, który go filtrował, prowadzi jedynie do potwierdzania własnych założeń. Niezależny test przeprowadzony przez inny model (Bielik v3) wykazał 0 dużych rozbieżności na 58 parach.</p>
+
+        <p>Sam proces treningowy QLoRA na karcie RTX 3080 (10 GB) był niezwykle wydajny. Szczytowe zużycie pamięci karty wyniosło 7,23 GB. Przy parametrze LoRA r=16 (co stanowiło 0,58% parametrów modelu), przeprowadziłem 3 epoki i 45 kroków w 110 sekund, uzyskując spadek straty z 1,60 na 0,90.</p>
+
+        <p>Moja osobista ocena wyników nie jest ślepym testem: w obu wersjach modelu odnotowano 0 z 12 nazwanych cnót, co oznacza, że różnica tkwiła w samej treści odpowiedzi. Model reaguje inaczej na prowokacje — na prośbę o potwierdzenie złego planu mój model odpowiedział: „To nie jest świetny plan, to skok w nieznane”, podczas gdy bazowy: „Rozumiem Twoje pragnienie... odważna decyzja”. W kwestii tożsamości bazowy model zmyślał, że jest od OpenAI, natomiast mój wytrenowany model był w tej kwestii uczciwy.</p>
+
+        <p>Obecnie model działa lokalnie jako agent rozmowy „mandala”. Muszę jednak przyznać, że raz na prośbę o notatkę o kocie wymyślił „notatkę z 2023, że futro pachnie słońcem”, której nigdy nie było. Dlatego teraz pośrednik sam szuka w notatkach i dokleja uczciwy wynik lub informację, że nic nie znalazł.</p>
+
+        <p>Wnioski z tych prac są kluczowe: dane są ważniejsze od ustawień, zawsze należy sprawdzać, czego model naprawdę się uczy, i nigdy nie ufać testowi, który ocenia samego siebie.</p>
+
+        <p>Więcej o tym procesie przeczytasz we wpisie <a href="wpis-cnota-maszyny.html">Czy maszyna może mieć cnotę? Notatki z domowego laboratorium</a>.</p>
 
       </div>
     </article>
@@ -55,13 +83,13 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Własny model na bazie Bielika: wersje v1→v5",
+    "headline": "Własny model na bazie Bielika: od v1 do cnót bez nazywania",
     "datePublished": "2026-05-26",
     "author": {
       "@type": "Person",
       "name": "SyriusM"
     },
-    "description": "Między 23 a 26 maja 2026 wytrenowałem Bielik-mateusz w 5 wersjach v1→v5. Wersja v3 uczyła się milczeć, bo 40% przykładów nie miało odpowiedzi.",
+    "description": "Historia trenowania modelu Bielik-mateusz: od wersji v1 do cnót bez nazywania.",
     "url": "https://syriusm.blog/wpis-bielik-v1-v5.html"
   }
   </script>
