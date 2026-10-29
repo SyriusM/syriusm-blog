@@ -12,7 +12,9 @@
 - [Transformer od środka](wpis-transformer-od-srodka.html) — mechanizmy transformera na flagach llama.cpp i pomiarach
 - [Czy maszyna może mieć cnotę?](wpis-cnota-maszyny.html) — esej: etyka cnoty w praktyce lokalnych modeli
 - [Strażnik, który nie pozwala modelowi zrobić git push](wpis-git-push.html) — wtyczka danger-guard blokuje groźne komendy
+- [Hotspot na balkon z „martwej" karty AR9271](wpis-hotspot-ar9271.html) — karta USB AR9271 jako wlan_ap na kanale 6 z WPA3-SAE, 31 Mb/s
 - [Własne narzędzie do EFuse karty Wi-Fi i test, który uratował kartę](wpis-efuse-rtl8188eus.html) — narzędzie do zapisu EFuse RTL8188EUS, test przed zapisem OTP
+- [Zrzut firmware'u klawiatury Aula F2090](wpis-aula-f2090.html) — rozpracowany protokół ISP, zrzut firmware'u 30 stron, 0 błędów
 - [Dlaczego model zwalniał do 2 tok/s, choć karta była wolna](wpis-ram-cgroups.html) — Qwen 35B (MoE), cache RAM, cgroup v2, MemoryLow/MemoryHigh/MemoryMax
 - [Kontakt](kontakt.html) — formularz kontaktowy
 - [Dla AI](dla-ai.html) — instrukcja dla sztucznej inteligencji
