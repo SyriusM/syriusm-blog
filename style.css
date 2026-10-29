@@ -1,15 +1,15 @@
 /* === zmienne === */
 :root {
-  --navy-dark: #0a1a2e;
-  --navy: #102640;
-  --navy-light: #152f4e;
-  --navy-lighter: #1a3a5e;
-  --orange: #E87832;
-  --turquoise: #3CAABE;
-  --cream: #FFF5E1;
-  --cream-dim: rgba(255, 245, 225, 0.65);
+  --navy-dark: #0a1530;
+  --navy: #0d1b3e;
+  --navy-light: #12234a;
+  --navy-lighter: #311b92;
+  --orange: #d4754a;
+  --turquoise: #4dd0e1;
+  --cream: #f0ead6;
+  --cream-dim: rgba(240, 234, 214, 0.7);
   --shadow: rgba(10, 26, 46, 0.4);
-  --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-main: Georgia, "Times New Roman", serif;
   --font-mono: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
 }
 
@@ -426,3 +426,12 @@ code {
     font-size: 0.8rem;
   }
 }
+
+/* === wygląd AI Virtue Engine (lancuch1) === */
+.site-header { flex-direction: column; justify-content: center; text-align: center; padding: 1.5rem 1rem 1rem; }
+.site-logo { width: 80px; height: 80px; }
+.page-title { border-bottom: 2px solid var(--navy-lighter); padding-bottom: 0.3rem; letter-spacing: 0.03em; }
+.post-title a { color: var(--turquoise); }
+.post-title a:hover { color: var(--orange); }
+.post-date { color: var(--orange); }
+.site-footer { border-top: 1px solid var(--navy-lighter); }
