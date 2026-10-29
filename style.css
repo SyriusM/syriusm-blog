@@ -8,6 +8,7 @@
   --turquoise: #3CAABE;
   --cream: #FFF5E1;
   --cream-dim: rgba(255, 245, 225, 0.65);
+  --shadow: rgba(10, 26, 46, 0.4);
   --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
 }
@@ -109,9 +110,15 @@ img {
 
 /* === lista wpisów === */
 .post-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .post-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .post-card {
@@ -119,11 +126,11 @@ img {
   border: 1px solid var(--navy-lighter);
   border-radius: 8px;
   padding: 1.5rem;
-  transition: border-color 0.2s;
+  transition: box-shadow 0.2s;
 }
 
 .post-card:hover {
-  border-color: var(--turquoise);
+  box-shadow: 0 4px 16px var(--shadow);
 }
 
 .post-title {
