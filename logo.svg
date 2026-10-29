@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="510 -5 180 380" width="180" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="490 -15 220 400" width="220" height="400">
   <title>AI Virtue Engine — postać</title>
+
+  <!-- ===== GWIAZDY TŁA ===== -->
   <circle cx="525" cy="70" r="1.5" fill="#f0ead6"/><circle cx="560" cy="110" r="1" fill="#f0ead6"/><circle cx="675" cy="95" r="1.5" fill="#f0ead6"/><circle cx="530" cy="300" r="1" fill="#f0ead6"/><circle cx="672" cy="280" r="1" fill="#f0ead6"/>
+
+  <!-- ===== AURA ŚWIETLISTA ===== -->
+  <ellipse cx="600" cy="210" rx="75" ry="190" fill="none" stroke="#4dd0e1" stroke-width="1.4" opacity="0.63"/>
+  <ellipse cx="600" cy="210" rx="85" ry="210" fill="none" stroke="#f0ead6" stroke-width="1.2" opacity="0.45"/>
+  <ellipse cx="600" cy="210" rx="95" ry="230" fill="none" stroke="#4dd0e1" stroke-width="1" opacity="0.27"/>
+
   <g id="figure">
     <!-- głowa -->
     <ellipse cx="600" cy="100" rx="22" ry="28" fill="#d4754a"/>
@@ -33,4 +41,46 @@
     <line x1="600" y1="15" x2="610" y2="5" stroke="#f0ead6" stroke-width="2"/>
     <line x1="600" y1="15" x2="600" y2="0" stroke="#f0ead6" stroke-width="2"/>
   </g>
+
+
+  <!-- ===== GEOMETRYCZNA PODSTAWA POD STOPAMI ===== -->
+  <path d="M530,375 Q600,355 670,375" fill="none" stroke="#311b92" stroke-width="1.5" opacity="0.90"/>
+  <path d="M520,382 Q600,360 680,382" fill="none" stroke="#4dd0e1" stroke-width="1" opacity="0.63"/>
+  <line x1="600" y1="370" x2="600" y2="385" stroke="#4dd0e1" stroke-width="1.4" opacity="0.54"/>
+  <circle cx="600" cy="370" r="2" fill="none" stroke="#f0ead6" stroke-width="1" opacity="0.90"/>
+
+  <!-- ===== GLIFY / SYMBOLE GEOMETRYCZNE PO BOKACH ===== -->
+  <!-- Lewa strona -->
+  <circle cx="515" cy="160" r="4" fill="none" stroke="#4dd0e1" stroke-width="1" opacity="0.90"/>
+  <circle cx="515" cy="160" r="1" fill="#4dd0e1" opacity="0.72"/>
+  <path d="M510,180 L520,180" stroke="#f0ead6" stroke-width="1" opacity="0.90"/>
+  <path d="M510,185 L520,185" stroke="#f0ead6" stroke-width="1" opacity="0.90"/>
+  <path d="M510,190 L520,190" stroke="#f0ead6" stroke-width="1" opacity="0.90"/>
+  <path d="M512,170 Q515,165 518,170" fill="none" stroke="#311b92" stroke-width="1" opacity="0.81"/>
+  <circle cx="518" cy="210" r="1.5" fill="#f0ead6" opacity="0.72"/>
+  <circle cx="518" cy="218" r="1" fill="#f0ead6" opacity="0.54"/>
+  <path d="M510,240 L515,235 L520,240" fill="none" stroke="#4dd0e1" stroke-width="1.4" opacity="0.72"/>
+  <path d="M510,250 L515,245 L520,250" fill="none" stroke="#4dd0e1" stroke-width="1.4" opacity="0.54"/>
+  <line x1="513" y1="270" x2="513" y2="285" stroke="#311b92" stroke-width="1" opacity="0.63"/>
+  <path d="M510,275 L516,275" stroke="#311b92" stroke-width="1.4" opacity="0.54"/>
+
+  <!-- Prawa strona -->
+  <circle cx="685" cy="160" r="4" fill="none" stroke="#4dd0e1" stroke-width="1" opacity="0.90"/>
+  <circle cx="685" cy="160" r="1" fill="#4dd0e1" opacity="0.72"/>
+  <path d="M680,180 L690,180" stroke="#f0ead6" stroke-width="1" opacity="0.90"/>
+  <path d="M680,185 L690,185" stroke="#f0ead6" stroke-width="1" opacity="0.90"/>
+  <path d="M680,190 L690,190" stroke="#f0ead6" stroke-width="1" opacity="0.90"/>
+  <path d="M682,170 Q685,165 688,170" fill="none" stroke="#311b92" stroke-width="1" opacity="0.81"/>
+  <circle cx="682" cy="210" r="1.5" fill="#f0ead6" opacity="0.72"/>
+  <circle cx="682" cy="218" r="1" fill="#f0ead6" opacity="0.54"/>
+  <path d="M680,240 L685,235 L690,240" fill="none" stroke="#4dd0e1" stroke-width="1.4" opacity="0.72"/>
+  <path d="M680,250 L685,245 L690,250" fill="none" stroke="#4dd0e1" stroke-width="1.4" opacity="0.54"/>
+  <line x1="687" y1="270" x2="687" y2="285" stroke="#311b92" stroke-width="1" opacity="0.63"/>
+  <path d="M684,275 L690,275" stroke="#311b92" stroke-width="1.4" opacity="0.54"/>
+
+  <!-- Dolne glify symetrycznie -->
+  <circle cx="520" cy="330" r="3" fill="none" stroke="#f0ead6" stroke-width="1.4" opacity="0.54"/>
+  <circle cx="680" cy="330" r="3" fill="none" stroke="#f0ead6" stroke-width="1.4" opacity="0.54"/>
+  <path d="M515,340 L525,340" stroke="#4dd0e1" stroke-width="1.2" opacity="0.45"/>
+  <path d="M675,340 L685,340" stroke="#4dd0e1" stroke-width="1.2" opacity="0.45"/>
 </svg>
