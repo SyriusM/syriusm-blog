@@ -429,7 +429,7 @@ code {
 
 /* === wygląd AI Virtue Engine (lancuch1) === */
 .site-header { flex-direction: column; justify-content: center; text-align: center; padding: 1.5rem 1rem 1rem; }
-.site-logo { width: 80px; height: 80px; }
+.site-logo { width: auto; height: 140px; }
 .page-title { border-bottom: 2px solid var(--navy-lighter); padding-bottom: 0.3rem; letter-spacing: 0.03em; }
 .post-title a { color: var(--turquoise); }
 .post-title a:hover { color: var(--orange); }
