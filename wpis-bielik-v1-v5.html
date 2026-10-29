@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Między 23 a 26 maja 2026 wytrenowałem własny model językowy na bazie Bielika — Bielik-mateusz, w 5 wersjach v1→v5. Wersja v3 zachowywała się dziwnie: 40% przykładów nie miało odpowiedzi, więc model uczył się milczeć.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Własny model na bazie Bielika: wersje v1→v5 — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg?v=5" alt="AI Virtue Engine — postać ze świetlistą obręczą" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Własny model na bazie Bielika: wersje v1→v5</h1>
+        <p class="post-date"><time datetime="2026-05-26">26 maja 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Między 23 a 26 maja 2026 roku wytrenowałem własny model językowy na bazie polskiego Bielika. Nazwałem go Bielik-mateusz i powstał w pięciu wersjach, od v1 do v5. Całą drogę przeszedłem sam: od zbierania danych, przez trening, konwersję pliku do formatu GGUF, aż po uruchomienie w Ollamie.</p>
+
+        <p>Wersja v3 zachowywała się dziwnie. Przyczyna nie była w ustawieniach treningu, ale w danych — około 40% przykładów nie miało odpowiedzi. Model uczył się więc, że na pytanie można nie odpowiedzieć. Naprawiłem dane, a nie parametry treningu.</p>
+
+        <p>Najważniejszy wniosek z tego eksperymentu jest prosty: model uczy się z przykładów, więc zanim zmienisz ustawienia, sprawdź dane. To, co podasz modelowi jako wzorzec, stanie się jego zachowaniem.</p>
+
+        <p>Cała ta historia — od zbierania danych po dziwną wersję v3 — jest jedną z lekcji, które opisałem we wpisie <a href="wpis-cnota-maszyny.html">Czy maszyna może mieć cnotę? Notatki z domowego laboratorium</a>.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Własny model na bazie Bielika: wersje v1→v5",
+    "datePublished": "2026-05-26",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Między 23 a 26 maja 2026 wytrenowałem Bielik-mateusz w 5 wersjach v1→v5. Wersja v3 uczyła się milczeć, bo 40% przykładów nie miało odpowiedzi.",
+    "url": "https://syriusm.blog/wpis-bielik-v1-v5.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
