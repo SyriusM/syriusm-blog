@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Qwen 35B (MoE) trzyma ekspertów w RAM, a domyślny cache promptów llama.cpp wypychał wagi z pamięci — model spadał do 2–5 tok/s. Poprawka: --cache-ram 2048, MemoryHigh/MemoryMax w systemd, MemoryLow na całej ścieżce cgroup.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Dlaczego model zwalniał do 2 tok/s, choć karta była wolna — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg" alt="AI Virtue Engine logo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Dlaczego model zwalniał do 2 tok/s, choć karta była wolna</h1>
+        <p class="post-date"><time datetime="2026-10-21">21 października 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Qwen 35B (MoE) trzyma ekspertów w RAM. Domyślny cache promptów llama.cpp (8 GB) i inne programy wypychały wagi z RAM — model spadał do 2–5 tok/s, a dysk robił ~1 mln odczytów na 200 tokenów.</p>
+
+        <h2>Naprawa</h2>
+
+        <p>Poprawka składa się z trzech elementów: ograniczenia cache'u (--cache-ram 2048), ustawienia MemoryHigh i MemoryMax w jednostce systemd oraz dodania MemoryLow. Kluczowy haczyk: memory.low w cgroup v2 działa tylko wtedy, gdy mają go WSZYSCY przodkowie (app.slice, user@1000.service, user-1000.slice, user.slice) — trzeba ustawić go na całej ścieżce.</p>
+
+        <p>Do tego MemorySwapMax=0, bo eksperci trafiali do zram i model spadał do 15–29 tok/s.</p>
+
+        <div class="code-block"><pre><code>[Service]
+MemoryLow=19G
+MemoryHigh=20G
+MemoryMax=22G
+MemorySwapMax=0</code></pre></div>
+
+        <h2>Wynik</h2>
+
+        <p>Skutkiem jest ~96 tok/s generowania. To samo pomogło Gemmie 4 przy włączonej grze (zadanie testowe z timeoutu 900 s do ~1 minuty).</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Dlaczego model zwalniał do 2 tok/s, choć karta była wolna",
+    "datePublished": "2026-10-21",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Qwen 35B (MoE) trzyma ekspertów w RAM, a domyślny cache promptów llama.cpp wypychał wagi z pamięci — model spadał do 2–5 tok/s. Poprawka: --cache-ram 2048, MemoryHigh/MemoryMax w systemd, MemoryLow na całej ścieżce cgroup.",
+    "url": "https://syriusm.blog/wpis-ram-cgroups.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

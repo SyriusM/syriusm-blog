@@ -1,0 +1,1 @@
+Blog: /home/syriusm/Projekty/syriusm-blog. Zrób w style.css czytelny tekst wpisu: max-width 70ch, odstęp między akapitami 1.2em, większe nagłówki h2. Podgląd: wpis-git-push.html. Zmieniasz TYLKO style.css. Paleta z :root zostaje. Bez fontów z sieci, JS i style= w HTML. Potem: ~/bin/render-preview PLIK, obejrzyj PNG, usuń PNG, ~/bin/site-lint . = 0 błędów. Bez git commit.

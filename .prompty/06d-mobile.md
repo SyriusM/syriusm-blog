@@ -1,0 +1,1 @@
+Blog: /home/syriusm/Projekty/syriusm-blog. Menu i nagłówek czytelne na telefonie 375px (zawijanie, odstępy) oraz widoczny :focus-visible dla linków. Podgląd: index.html. Zmieniasz TYLKO style.css. Paleta z :root zostaje. Bez fontów z sieci, JS i style= w HTML. Potem: ~/bin/render-preview PLIK, obejrzyj PNG, usuń PNG, ~/bin/site-lint . = 0 błędów. Bez git commit.
