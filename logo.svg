@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="510 -5 180 380" width="180" height="380">
   <title>AI Virtue Engine — postać</title>
-  <rect x="510" y="-5" width="180" height="380" fill="#0d1b3e" rx="12"/>
   <circle cx="525" cy="70" r="1.5" fill="#f0ead6"/><circle cx="560" cy="110" r="1" fill="#f0ead6"/><circle cx="675" cy="95" r="1.5" fill="#f0ead6"/><circle cx="530" cy="300" r="1" fill="#f0ead6"/><circle cx="672" cy="280" r="1" fill="#f0ead6"/>
   <g id="figure">
     <!-- głowa -->
