@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="freecode to opencode zablokowany na lokalne modele — llama.cpp, bez chmury i abonamentu. bootstrap.sh instaluje wszystko jedną komendą, a wtyczki łapią błędy małych modeli.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>freecode: opencode tylko na lokalnych modelach — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg?v=5" alt="AI Virtue Engine — postać ze świetlistą obręczą" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="o-mnie.html" class="nav-link">O mnie</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">freecode: opencode tylko na lokalnych modelach</h1>
+        <p class="post-date"><time datetime="2026-11-04">4 listopada 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Chciałem mieć narzędzie na tyle dobre, żebym sam mógł z niego na co dzień korzystać. Na razie to hobby i nikt poza mną go nie używa. Ale podejrzewam, że sporo osób składa coś podobnego na własną rękę i męczy się z tym samym co ja. Stąd <strong>freecode</strong>: opencode, który działa tylko na lokalnych modelach. llama.cpp, bez chmury, bez abonamentu.</p>
+
+        <p>Przy pierwszym starcie odpala się konfigurator, a przed każdym kolejnym freecode sprawdza konfigurację. Kod leży publicznie na <a href="https://github.com/SyriusM/opencode-config" target="_blank" rel="noopener noreferrer">GitHubie</a>, licencja jest w pliku LICENSE. Instalacja to jedna komenda: <code>bootstrap.sh</code> sam wykrywa kartę, VRAM i sterownik, a potem stawia llama.cpp, dobrany model, opencode i wtyczki.</p>
+
+        <h2>Na czym to chodzi</h2>
+
+        <p>Na RTX 3080, czyli 10 GB VRAM. Qwen3.6-35B-A3B robi tam ~80–110 tok/s przy kontekście 128k. Mieści się, bo eksperci MoE siedzą w zwykłym RAM.</p>
+
+        <h2>Po co te wtyczki</h2>
+
+        <p>Małe modele mylą się w powtarzalny sposób, więc większość roboty to łapanie tych samych wpadek. <strong>tool-input-fix</strong> poprawia źle podane wywołanie narzędzia, zanim ono ruszy, i przerywa pętlę, gdy model w kółko powtarza to samo nieudane wywołanie. <strong>no-call-guard</strong> wyłapuje „wynik”, który model wymyślił, nic nie uruchamiając. <strong>fake-call-scrub</strong> sprząta wywołania wpisane zwykłym tekstem. <strong>danger-guard</strong> nie przepuści <code>rm -rf ~</code>, <code>curl | bash</code> ani <code>git push</code>.</p>
+
+        <p>Po każdej edycji model dostaje z powrotem błędy: ze sprawdzenia strony (<strong>site-lint-hook</strong>) i z testów Pythona (<strong>test-run-hook</strong>). Jest jeszcze <strong>power-cost</strong>, który w pasku bocznym pokazuje prąd i koszt pracy karty, a od 2026-11-04 też bieżącą prędkość modelu w tokenach na sekundę.</p>
+
+        <h2>Skąd wiem, że działa</h2>
+
+        <p>Z treningu bez nadzoru: zestaw zadań, które sprawdza skrypt, nie ja. W nocnym teście Qwen 35B zaliczył 97% zadań, mniejszy 9B 78%. I 9B zmyślał wyniki, w ogóle nie uruchamiając narzędzi.</p>
+
+        <h2>Jak z tego korzystam</h2>
+
+        <p>Szczerze? Na co dzień i tak głównie z Claude. Qwen nie jest doskonały. Dobrze radzi sobie z rutyną i ratuje mnie, kiedy jestem odcięty od świata, bo nie ma internetu albo pieniędzy, a to mi się czasem zdarza. Tak to wygląda, dopóki nie będę miał lepszej karty.</p>
+
+        <p>Najwięcej nauczyło mnie to, że siła lokalnego zestawu nie siedzi w samym modelu. Siedzi w ramie wokół niego: wtyczkach, testach i sprawdzaniu skryptem, zamiast wierzenia modelowi na słowo.</p>
+
+        <p>Więcej o danger-guard: <a href="wpis-git-push.html">Strażnik, który nie pozwala modelowi zrobić git push</a>. O nocy testów: <a href="wpis-9b-35b.html">9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki</a>.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com/SyriusM" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "freecode: opencode tylko na lokalnych modelach",
+    "datePublished": "2026-11-04",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "freecode to opencode zablokowany na lokalne modele (llama.cpp, bez chmury i abonamentu). bootstrap.sh instaluje wszystko jedną komendą, wtyczki łapią błędy małych modeli, a trening bez nadzoru weryfikuje wszystko automatycznie.",
+    "url": "https://syriusm.github.io/syriusm-blog/wpis-freecode.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -9,7 +9,7 @@ Tytuł „O mnie”. Fakty (używaj TYLKO tych; NIE pisz nic o rodzinie, zdrowiu
 - Lubię sprzęt: narzędzie EFuse dla karty RTL8188EUS (link: wpis-efuse-rtl8188eus.html), kalibrator dźwięku 7.1 (link: wpis-kalibrator-71.html).
 - Ten blog w dużej części pisze lokalny model Qwen, a ja sprawdzam fakty.
 
-2–4 krótkie akapity, po polsku, ton zwyczajny, bez przechwałek. JSON-LD typu AboutPage (name, url https://syriusm.blog/o-mnie.html).
+2–4 krótkie akapity, po polsku, ton zwyczajny, bez przechwałek. JSON-LD typu AboutPage (name, url https://syriusm.github.io/syriusm-blog/o-mnie.html).
 
 W llms.txt dopisz link do o-mnie.html. NIE zmieniaj innych plików.
 

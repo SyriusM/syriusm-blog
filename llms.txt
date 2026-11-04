@@ -5,6 +5,7 @@
 ## Strony
 
 - [Wpisy](index.html) — spis artykułów bloga
+- [freecode: opencode tylko na lokalnych modelach](wpis-freecode.html) — llama.cpp, bez chmury i abonamentu, wtyczki łapią błędy małych modeli, trening bez nadzoru
 - [Opaska Huawei Band 9 bez aplikacji Huawei: czujniki dla Sleep as Android](wpis-band9-dvlite.html) — fork Gadgetbridge, protokół DvLite, akcelerometr i tętno dla Sleep as Android
 - [Jak sampler DRY ucinał modelowi argumenty komend](wpis.html) — pełny wpis techniczny
 - [9B kontra 35B na 10 GB VRAM — kto zmyśla wyniki](wpis-9b-35b.html) — noc testów: 9B zmyślał wyniki komend

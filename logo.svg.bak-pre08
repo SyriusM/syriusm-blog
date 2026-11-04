@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="510 -5 180 380" width="180" height="380">
+  <title>AI Virtue Engine — postać</title>
+  <circle cx="525" cy="70" r="1.5" fill="#f0ead6"/><circle cx="560" cy="110" r="1" fill="#f0ead6"/><circle cx="675" cy="95" r="1.5" fill="#f0ead6"/><circle cx="530" cy="300" r="1" fill="#f0ead6"/><circle cx="672" cy="280" r="1" fill="#f0ead6"/>
+  <g id="figure">
+    <!-- głowa -->
+    <ellipse cx="600" cy="100" rx="22" ry="28" fill="#d4754a"/>
+    <!-- tułów -->
+    <polygon points="570,130 630,130 640,250 560,250" fill="#d4754a"/>
+    <!-- ręce -->
+    <polygon points="540,140 565,145 555,240 535,235" fill="#d4754a"/>
+    <polygon points="635,145 660,140 665,235 645,240" fill="#d4754a"/>
+    <!-- nogi -->
+    <polygon points="565,250 590,250 585,370 560,370" fill="#d4754a"/>
+    <polygon points="610,250 635,250 640,370 615,370" fill="#d4754a"/>
+
+    <!-- ===== KONCENTRYCZNE OWALE – klatka piersiowa ===== -->
+    <ellipse cx="600" cy="190" rx="28" ry="35" fill="none" stroke="#311b92" stroke-width="2.5"/>
+    <ellipse cx="600" cy="190" rx="18" ry="24" fill="none" stroke="#311b92" stroke-width="2"/>
+    <ellipse cx="600" cy="190" rx="8" ry="12" fill="none" stroke="#311b92" stroke-width="1.5"/>
+
+    <!-- ===== GWIAZDA Z PROMIENIAMI – środek klatki ===== -->
+    <polygon points="600,170 604,185 620,190 604,195 600,210 596,195 580,190 596,185" fill="#f0ead6"/>
+
+    <!-- ===== SPIRALNA OBRĘCZ – nad głową ===== -->
+    <path d="M540,55 Q560,30 600,35 Q640,40 660,55 Q670,65 660,75 Q640,85 600,80 Q560,75 540,65 Q530,55 540,55 Z"
+          fill="none" stroke="#4dd0e1" stroke-width="3"/>
+    <path d="M555,48 Q570,35 600,38 Q630,41 645,52 Q652,58 645,64 Q630,72 600,68 Q570,65 555,58 Q548,52 555,48 Z"
+          fill="none" stroke="#4dd0e1" stroke-width="1.5"/>
+
+    <!-- ===== PROMIEŃ ŚWIATŁA – od głowy w górę ===== -->
+    <line x1="600" y1="72" x2="600" y2="15" stroke="#f0ead6" stroke-width="3"/>
+    <line x1="600" y1="15" x2="590" y2="5" stroke="#f0ead6" stroke-width="2"/>
+    <line x1="600" y1="15" x2="610" y2="5" stroke="#f0ead6" stroke-width="2"/>
+    <line x1="600" y1="15" x2="600" y2="0" stroke="#f0ead6" stroke-width="2"/>
+  </g>
+</svg>
