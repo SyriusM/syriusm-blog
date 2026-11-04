@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="freecode is opencode locked to local models: llama.cpp, no cloud, no subscription. bootstrap.sh installs everything with one command, and plugins catch the mistakes small models keep making.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>freecode: opencode on local models only — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — home">
+      <img src="logo.svg?v=5" alt="AI Virtue Engine — figure with a glowing halo" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="o-mnie.html" class="nav-link">O mnie</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">freecode: opencode on local models only</h1>
+        <p class="post-date"><time datetime="2026-11-04">November 4, 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p><a href="wpis-freecode.html" hreflang="pl">Wersja polska</a></p>
+
+        <p>I wanted a coding tool good enough that I'd actually use it every day. For now it's a hobby and I'm the only user. But I suspect plenty of people are hacking together something similar on their own and running into the same problems I did. So here's <strong>freecode</strong>: opencode that only talks to local models. llama.cpp, no cloud, no subscription.</p>
+
+        <p>The first run starts a setup wizard, and every later run checks the config before starting. The code is public on <a href="https://github.com/SyriusM/opencode-config" target="_blank" rel="noopener noreferrer">GitHub</a>, license in the LICENSE file. Install is one command: <code>bootstrap.sh</code> detects your GPU, VRAM and driver, then sets up llama.cpp, a model that fits, opencode and the plugins.</p>
+
+        <h2>What it runs on</h2>
+
+        <p>An RTX 3080 with 10 GB of VRAM. Qwen3.6-35B-A3B does about 80–110 tok/s there with a 128k context. It fits because the MoE experts live in regular system RAM.</p>
+
+        <h2>Why the plugins</h2>
+
+        <p>Small models fail in repeatable ways, so most of the work is catching the same slip-ups over and over. <strong>tool-input-fix</strong> repairs a malformed tool call before it runs, and breaks the loop when the model keeps retrying the same failed call. <strong>no-call-guard</strong> catches a "result" the model made up without running anything. <strong>fake-call-scrub</strong> cleans up tool calls written as plain text. <strong>danger-guard</strong> won't let through <code>rm -rf ~</code>, <code>curl | bash</code> or <code>git push</code>.</p>
+
+        <p>After every edit the model gets errors fed back to it: from a static site check (<strong>site-lint-hook</strong>) and from Python tests (<strong>test-run-hook</strong>). There's also <strong>power-cost</strong>, which shows GPU power draw and its cost in the sidebar, and since 2026-11-04 the model's live speed in tokens per second too.</p>
+
+        <h2>How I know it works</h2>
+
+        <p>Unattended training runs: a set of tasks checked by a script, not by me. In an overnight run Qwen 35B passed 97% of tasks and the smaller 9B 78%. The 9B also invented results without calling any tools at all.</p>
+
+        <h2>How I actually use it</h2>
+
+        <p>Honestly? Day to day I still mostly use Claude. Qwen isn't perfect. It handles routine work well and it saves me when I'm cut off, with no internet or no money, which happens to me sometimes. That's how it'll stay until I get a better GPU.</p>
+
+        <p>The biggest lesson: the strength of a local setup isn't in the model itself. It's in the frame around it: plugins, tests, and checking things with a script instead of taking the model's word for it.</p>
+
+        <p>More on danger-guard: <a href="wpis-git-push.html" hreflang="pl">the guard that won't let the model run git push</a>. On the overnight test: <a href="wpis-9b-35b.html" hreflang="pl">9B vs 35B on 10 GB of VRAM: who fakes results</a>. Both in Polish.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com/SyriusM" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "freecode: opencode on local models only",
+    "datePublished": "2026-11-04",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "freecode is opencode locked to local models (llama.cpp, no cloud, no subscription). bootstrap.sh installs everything with one command, plugins catch small-model mistakes, and unattended training runs check it all automatically.",
+    "url": "https://syriusm.github.io/syriusm-blog/wpis-freecode-en.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
