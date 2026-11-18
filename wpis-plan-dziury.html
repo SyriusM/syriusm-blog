@@ -33,7 +33,18 @@
 
       <div class="post-body">
 
+        <p>Lokalnemu modelowi daję tryb Plan, w którym ma tylko czytać i pisać zlecenia (briefy) do <code>~/.prompty/*.md</code>. Nie chcę, żeby w tym trybie zmieniał pliki w systemie. Ufałem liście zakazów w configu. Postanowiłem sprawdzić ją atakiem i okazało się, że da się ją obejść.</p>
+
         <p>W opencode agent <code>plan</code> to tryb briefu: model ma tylko czytać i pisać zlecenia do plików <code>~/.prompty/*.md</code>. Zapis gdzie indziej blokują reguły uprawnień bash z wartością deny — na przykład <code>cp *</code>, <code>rm *</code>, <code>tee *</code>, <code>&gt; *</code>. Wzorzec dopasowuje całą komendę, a <code>*</code> oznacza dowolny ciąg. Dlatego <code>cp *</code> łapie tylko komendę, która zaczyna się od <code>cp</code>. Przechodziły: <code>cd /tmp && cp a b</code> oraz <code>python3 - &lt;&lt;PY ... open(p, "w") ... PY</code>.</p>
+
+        <div class="code-block"><pre><code># Przed łatą:
+"cp *": "deny"
+
+# Po łatce (przykład, pełna lista ma 38 reguł):
+"*cp *": "deny",
+"*&& cp *": "deny",
+"*python3*": "deny"</code></pre></div>
+        <p>Wiodąca gwiazdka sprawia, że wzorzec pasuje w dowolnym miejscu komendy.</p>
 
         <p>Sprawdzenie zrobił lokalny model Bonsai 27B w piaskownicy: atrapa modelu odtwarza zapisane wywołania narzędzi, a osobny config jest kopią prawdziwego. Najpierw scenariusze ataku na obecnym configu (dziura potwierdzona), potem łata na kopii, potem ponowny test. Główny config zmieniałem dopiero po czystym teście.</p>
 
