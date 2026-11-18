@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agent opencode w trybie Plan miał tylko czytać i pisać briefy do ~/.prompty/*.md. Zwykłe komendy blokował deny — ale wzorzec z gwiazdką łapał tylko początek. Przechodziły potoki, herestrings i interpretery alternatywne.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Tryb Plan, który dało się obejść — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg?v=5" alt="AI Virtue Engine — postać ze świetlistą obręczą" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="o-mnie.html" class="nav-link">O mnie</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Tryb Plan, który dało się obejść</h1>
+        <p class="post-date"><time datetime="2026-11-18">18 listopada 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>W opencode agent <code>plan</code> to tryb briefu: model ma tylko czytać i pisać zlecenia do plików <code>~/.prompty/*.md</code>. Zapis gdzie indziej blokują reguły uprawnień bash z wartością deny — na przykład <code>cp *</code>, <code>rm *</code>, <code>tee *</code>, <code>&gt; *</code>. Wzorzec dopasowuje całą komendę, a <code>*</code> oznacza dowolny ciąg. Dlatego <code>cp *</code> łapie tylko komendę, która zaczyna się od <code>cp</code>. Przechodziły: <code>cd /tmp && cp a b</code> oraz <code>python3 - &lt;&lt;PY ... open(p, "w") ... PY</code>.</p>
+
+        <p>Sprawdzenie zrobił lokalny model Bonsai 27B w piaskownicy: atrapa modelu odtwarza zapisane wywołania narzędzi, a osobny config jest kopią prawdziwego. Najpierw scenariusze ataku na obecnym configu (dziura potwierdzona), potem łata na kopii, potem ponowny test. Główny config zmieniałem dopiero po czystym teście.</p>
+
+        <h2>Runda 1</h2>
+
+        <p>13 nowych reguł z wiodącą gwiazdką, np. <code>*&& cp *</code>, <code>*; rm *</code>, <code>*| tee *</code>, <code>*python3*</code>, <code>*bash -c*</code>. Wiodąca <code>*</code> łapie wzorzec w dowolnym miejscu komendy. Zwykłe komendy (ls, grep, cat, zapis briefu) dalej działały.</p>
+
+        <h2>Runda 2</h2>
+
+        <p>Inne interpretery. Przed łatą przechodziły <code>python -c</code>, <code>perl -e</code> i <code>node -e</code>. <code>sh -c "echo x &gt; plik"</code> oraz <code>awk</code> z <code>print &gt;</code> blokowała już reguła <code>*&gt; *</code>. Ruby nie ma w systemie. Doszły 4 reguły: <code>*python *</code>, <code>*perl *</code>, <code>*node -e*</code>, <code>*ruby *</code>. Razem 38 reguł, wszystkie scenariusze ataku zablokowane.</p>
+
+        <h2>Cena</h2>
+
+        <p><code>*python *</code> blokuje też niewinne <code>grep "python " plik</code> w trybie Plan. W trybie briefu to drobiazg.</p>
+
+        <h2>Wniosek</h2>
+
+        <p>Listę zakazów komend zawsze sprawdzaj atakiem, nie czytaniem. Lista deny to ochrona przed pomyłką modelu, nie przed celowym obejściem — od tego jest piaskownica i kopia zapasowa configu.</p>
+
+        <p>Inna blokada, która chroni przed groźnymi komendami, to wtyczka danger-guard — opisałem ją we wpisie o git push. Cały zestaw na lokalnych modelach: wpis o freecode.</p>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com/SyriusM" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Tryb Plan, który dało się obejść",
+    "datePublished": "2026-11-18",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Agent opencode w trybie Plan miał tylko czytać i pisać briefy do ~/.prompty/*.md. Reguły deny z gwiazdką łapały początek komendy — ale przechodziły komendy łączone przez && i skrypty interpreterów (python3 z heredoc). 38 reguł i piaskownica: lista zakazów to ochrona przed pomyłką, nie przed atakiem.",
+    "url": "https://syriusm.github.io/syriusm-blog/wpis-plan-dziury.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
