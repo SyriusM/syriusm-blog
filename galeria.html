@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galeria obrazów AI inspirowanych komorami Ancient Arrow. Oceń gwiazdkami.">
+  <meta name="ratings-api" content="https://gallery-ratings.syriusm.workers.dev">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://gallery-ratings.syriusm.workers.dev">
+  <title>AI Virtue Engine — Galeria</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="galeria.css">
+  <link rel="alternate" type="application/rss+xml" title="AI Virtue Engine" href="feed.xml">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg?v=5" alt="AI Virtue Engine — postać ze świetlistą obręczą" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="galeria.html" class="nav-link" aria-current="page">Galeria</a>
+      <a href="o-mnie.html" class="nav-link">O mnie</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper gallery-page">
+    <h1 class="page-title">Galeria</h1>
+    <p class="gallery-note">Obrazy wygenerowane przez AI (FLUX.1 dev), inspirowane wierszami i malowidłami z komór Ancient Arrow. Projekt nieoficjalny, niezwiązany z WingMakers.</p>
+    <p class="gallery-note">Oceń gwiazdkami te, które coś w Tobie poruszają. Średnią innych zobaczysz po oddaniu głosu, a ocenę możesz zmienić. Bez logowania: zapisuje się tylko ocena i losowy numer Twojej przeglądarki.</p>
+    <p class="gallery-status" id="gallery-status" role="status"></p>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <figure class="gallery-item" data-id="k02-agat">
+        <a href="img/galeria/k02-agat.jpg"><img src="img/galeria/k02-agat-s.jpg" width="912" height="1152" loading="lazy" alt="Wielki agat i wędrowiec z latarnią"></a>
+        <figcaption>Wielki agat i wędrowiec z latarnią <span class="chamber">komora 2</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k04-feniks">
+        <a href="img/galeria/k04-feniks.jpg"><img src="img/galeria/k04-feniks-s.jpg" width="912" height="1152" loading="lazy" alt="Złoty feniks nad ogrodem"></a>
+        <figcaption>Złoty feniks nad ogrodem <span class="chamber">komora 4</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k04-ptak-roze">
+        <a href="img/galeria/k04-ptak-roze.jpg"><img src="img/galeria/k04-ptak-roze-s.jpg" width="912" height="1152" loading="lazy" alt="Złoty ptak w ogrodzie róż"></a>
+        <figcaption>Złoty ptak w ogrodzie róż <span class="chamber">komora 4</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k05-skrzydla">
+        <a href="img/galeria/k05-skrzydla.jpg"><img src="img/galeria/k05-skrzydla-s.jpg" width="848" height="1248" loading="lazy" alt="Uskrzydlona twarz nad wodą"></a>
+        <figcaption>Uskrzydlona twarz nad wodą <span class="chamber">komora 5</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k06-spirala">
+        <a href="img/galeria/k06-spirala.jpg"><img src="img/galeria/k06-spirala-s.jpg" width="912" height="1152" loading="lazy" alt="Kobieta na pustyni pod spiralą chmur"></a>
+        <figcaption>Kobieta na pustyni pod spiralą chmur <span class="chamber">komora 6</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k06-twarz">
+        <a href="img/galeria/k06-twarz.jpg"><img src="img/galeria/k06-twarz-s.jpg" width="912" height="1152" loading="lazy" alt="Twarz nad pustynną oazą"></a>
+        <figcaption>Twarz nad pustynną oazą <span class="chamber">komora 6</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k07-ognisko">
+        <a href="img/galeria/k07-ognisko.jpg"><img src="img/galeria/k07-ognisko-s.jpg" width="912" height="1152" loading="lazy" alt="Ognisko w otwartej bramie"></a>
+        <figcaption>Ognisko w otwartej bramie <span class="chamber">komora 7</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-serce">
+        <a href="img/galeria/k09-serce.jpg"><img src="img/galeria/k09-serce-s.jpg" width="912" height="1152" loading="lazy" alt="Kryształowe serce i nić światła"></a>
+        <figcaption>Kryształowe serce i nić światła <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-brama">
+        <a href="img/galeria/k09-brama.jpg"><img src="img/galeria/k09-brama-s.jpg" width="912" height="1152" loading="lazy" alt="Tęczowa brama z promieniem światła"></a>
+        <figcaption>Tęczowa brama z promieniem światła <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-twarz">
+        <a href="img/galeria/k09-twarz.jpg"><img src="img/galeria/k09-twarz-s.jpg" width="912" height="1152" loading="lazy" alt="Twarz w kręgu gwiazd"></a>
+        <figcaption>Twarz w kręgu gwiazd <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-kula">
+        <a href="img/galeria/k09-kula.jpg"><img src="img/galeria/k09-kula-s.jpg" width="912" height="1152" loading="lazy" alt="Kosmos w świetlistej kuli"></a>
+        <figcaption>Kosmos w świetlistej kuli <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-okno">
+        <a href="img/galeria/k09-okno.jpg"><img src="img/galeria/k09-okno-s.jpg" width="912" height="1152" loading="lazy" alt="Okno na zorzę"></a>
+        <figcaption>Okno na zorzę <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k11-galaktyka">
+        <a href="img/galeria/k11-galaktyka.jpg"><img src="img/galeria/k11-galaktyka-s.jpg" width="912" height="1152" loading="lazy" alt="Galaktyka nad polami"></a>
+        <figcaption>Galaktyka nad polami <span class="chamber">komora 11</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k11-kula">
+        <a href="img/galeria/k11-kula.jpg"><img src="img/galeria/k11-kula-s.jpg" width="912" height="1152" loading="lazy" alt="Pochód ku miedzianej kuli"></a>
+        <figcaption>Pochód ku miedzianej kuli <span class="chamber">komora 11</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k14-litery">
+        <a href="img/galeria/k14-litery.jpg"><img src="img/galeria/k14-litery-s.jpg" width="912" height="1152" loading="lazy" alt="Litery ze światła nad szczytem"></a>
+        <figcaption>Litery ze światła nad szczytem <span class="chamber">komora 14</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k14-krag">
+        <a href="img/galeria/k14-krag.jpg"><img src="img/galeria/k14-krag-s.jpg" width="912" height="1152" loading="lazy" alt="Ognisty krąg w chmurach"></a>
+        <figcaption>Ognisty krąg w chmurach <span class="chamber">komora 14</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k14-chmura">
+        <a href="img/galeria/k14-chmura.jpg"><img src="img/galeria/k14-chmura-s.jpg" width="912" height="1152" loading="lazy" alt="Różowa chmura nad szczytem"></a>
+        <figcaption>Różowa chmura nad szczytem <span class="chamber">komora 14</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k16-dlonie">
+        <a href="img/galeria/k16-dlonie.jpg"><img src="img/galeria/k16-dlonie-s.jpg" width="912" height="1152" loading="lazy" alt="Twarz nad morzem i nić światła"></a>
+        <figcaption>Twarz nad morzem i nić światła <span class="chamber">komora 16</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k16-grota">
+        <a href="img/galeria/k16-grota.jpg"><img src="img/galeria/k16-grota-s.jpg" width="912" height="1152" loading="lazy" alt="Grota, dwa księżyce i światło na piasku"></a>
+        <figcaption>Grota, dwa księżyce i światło na piasku <span class="chamber">komora 16</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k16-noc">
+        <a href="img/galeria/k16-noc.jpg"><img src="img/galeria/k16-noc-s.jpg" width="912" height="1152" loading="lazy" alt="Ślady na nocnej plaży"></a>
+        <figcaption>Ślady na nocnej plaży <span class="chamber">komora 16</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k18-pierscien">
+        <a href="img/galeria/k18-pierscien.jpg"><img src="img/galeria/k18-pierscien-s.jpg" width="912" height="1152" loading="lazy" alt="Pierścień światła i misa wody"></a>
+        <figcaption>Pierścień światła i misa wody <span class="chamber">komora 18</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k18-kregi">
+        <a href="img/galeria/k18-kregi.jpg"><img src="img/galeria/k18-kregi-s.jpg" width="912" height="1152" loading="lazy" alt="Medytacja pod kręgami nieba"></a>
+        <figcaption>Medytacja pod kręgami nieba <span class="chamber">komora 18</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k18-kwiaty">
+        <a href="img/galeria/k18-kwiaty.jpg"><img src="img/galeria/k18-kwiaty-s.jpg" width="912" height="1152" loading="lazy" alt="Twarz w kwietnej grocie"></a>
+        <figcaption>Twarz w kwietnej grocie <span class="chamber">komora 18</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k18-lotosy">
+        <a href="img/galeria/k18-lotosy.jpg"><img src="img/galeria/k18-lotosy-s.jpg" width="912" height="1152" loading="lazy" alt="Grota z lotosami"></a>
+        <figcaption>Grota z lotosami <span class="chamber">komora 18</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k19-muszla">
+        <a href="img/galeria/k19-muszla.jpg"><img src="img/galeria/k19-muszla-s.jpg" width="912" height="1152" loading="lazy" alt="Muszla nad wieżą szuflad"></a>
+        <figcaption>Muszla nad wieżą szuflad <span class="chamber">komora 19</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k20-przepasc">
+        <a href="img/galeria/k20-przepasc.jpg"><img src="img/galeria/k20-przepasc-s.jpg" width="912" height="1152" loading="lazy" alt="Nad morską przepaścią"></a>
+        <figcaption>Nad morską przepaścią <span class="chamber">komora 20</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k21-krag">
+        <a href="img/galeria/k21-krag.jpg"><img src="img/galeria/k21-krag-s.jpg" width="912" height="1152" loading="lazy" alt="Skrzydła w złotym kręgu"></a>
+        <figcaption>Skrzydła w złotym kręgu <span class="chamber">komora 21</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k21-lot">
+        <a href="img/galeria/k21-lot.jpg"><img src="img/galeria/k21-lot-s.jpg" width="912" height="1152" loading="lazy" alt="Lot nad doliną"></a>
+        <figcaption>Lot nad doliną <span class="chamber">komora 21</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k21-orly">
+        <a href="img/galeria/k21-orly.jpg"><img src="img/galeria/k21-orly-s.jpg" width="912" height="1152" loading="lazy" alt="Wstęgi i orły o świcie"></a>
+        <figcaption>Wstęgi i orły o świcie <span class="chamber">komora 21</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k22-zima">
+        <a href="img/galeria/k22-zima.jpg"><img src="img/galeria/k22-zima-s.jpg" width="912" height="1152" loading="lazy" alt="Śpiąca nad zimowym jeziorem"></a>
+        <figcaption>Śpiąca nad zimowym jeziorem <span class="chamber">komora 22</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k21-aniol">
+        <a href="img/galeria/k21-aniol.jpg"><img src="img/galeria/k21-aniol-s.jpg" width="1024" height="1024" loading="lazy" alt="Anioł w snopie światła"></a>
+        <figcaption>Anioł w snopie światła <span class="chamber">komora 21</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k03-wstegi">
+        <a href="img/galeria/k03-wstegi.jpg"><img src="img/galeria/k03-wstegi-s.jpg" width="1024" height="1024" loading="lazy" alt="Pięć barwnych wstęg nad wodą"></a>
+        <figcaption>Pięć barwnych wstęg nad wodą <span class="chamber">komora 3</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k04-piramidy">
+        <a href="img/galeria/k04-piramidy.jpg"><img src="img/galeria/k04-piramidy-s.jpg" width="1024" height="1024" loading="lazy" alt="Skrzydła nad piramidami"></a>
+        <figcaption>Skrzydła nad piramidami <span class="chamber">komora 4</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k15-unoszenie">
+        <a href="img/galeria/k15-unoszenie.jpg"><img src="img/galeria/k15-unoszenie-s.jpg" width="1024" height="1024" loading="lazy" alt="Świetlista postać nad śpiącym"></a>
+        <figcaption>Świetlista postać nad śpiącym <span class="chamber">komora 15</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k19-motyl">
+        <a href="img/galeria/k19-motyl.jpg"><img src="img/galeria/k19-motyl-s.jpg" width="1024" height="1024" loading="lazy" alt="Złoty motyl i dwie postacie"></a>
+        <figcaption>Złoty motyl i dwie postacie <span class="chamber">komora 19</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k04-totemy">
+        <a href="img/galeria/k04-totemy.jpg"><img src="img/galeria/k04-totemy-s.jpg" width="1024" height="1024" loading="lazy" alt="Postać w płomiennym liściu"></a>
+        <figcaption>Postać w płomiennym liściu <span class="chamber">komora 4</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k13-trojkat">
+        <a href="img/galeria/k13-trojkat.jpg"><img src="img/galeria/k13-trojkat-s.jpg" width="1024" height="1024" loading="lazy" alt="Anioł pod okiem w trójkącie"></a>
+        <figcaption>Anioł pod okiem w trójkącie <span class="chamber">komora 13</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k20-ornament">
+        <a href="img/galeria/k20-ornament.jpg"><img src="img/galeria/k20-ornament-s.jpg" width="1024" height="1024" loading="lazy" alt="Skrzydlaty ornament i słońce"></a>
+        <figcaption>Skrzydlaty ornament i słońce <span class="chamber">komora 20</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k21-krzyz">
+        <a href="img/galeria/k21-krzyz.jpg"><img src="img/galeria/k21-krzyz-s.jpg" width="1024" height="1024" loading="lazy" alt="Krzyż między kolumnami"></a>
+        <figcaption>Krzyż między kolumnami <span class="chamber">komora 21</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k16-promien">
+        <a href="img/galeria/k16-promien.jpg"><img src="img/galeria/k16-promien-s.jpg" width="912" height="1152" loading="lazy" alt="Twarz nad morzem i prosty promień"></a>
+        <figcaption>Twarz nad morzem i prosty promień <span class="chamber">komora 16</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k16-grota-nic">
+        <a href="img/galeria/k16-grota-nic.jpg"><img src="img/galeria/k16-grota-nic-s.jpg" width="912" height="1152" loading="lazy" alt="Grota, dwa księżyce i nić światła"></a>
+        <figcaption>Grota, dwa księżyce i nić światła <span class="chamber">komora 16</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k16-grota-bez">
+        <a href="img/galeria/k16-grota-bez.jpg"><img src="img/galeria/k16-grota-bez-s.jpg" width="912" height="1152" loading="lazy" alt="Grota i dwa księżyce, bez nici"></a>
+        <figcaption>Grota i dwa księżyce, bez nici <span class="chamber">komora 16</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-kula-chmury">
+        <a href="img/galeria/k09-kula-chmury.jpg"><img src="img/galeria/k09-kula-chmury-s.jpg" width="912" height="1152" loading="lazy" alt="Śpiąca twarz i świetlista kula"></a>
+        <figcaption>Śpiąca twarz i świetlista kula <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-dziecko">
+        <a href="img/galeria/k09-dziecko.jpg"><img src="img/galeria/k09-dziecko-s.jpg" width="912" height="1152" loading="lazy" alt="Kryształ podany dziecku"></a>
+        <figcaption>Kryształ podany dziecku <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k04-skrzydlata">
+        <a href="img/galeria/k04-skrzydlata.jpg"><img src="img/galeria/k04-skrzydlata-s.jpg" width="912" height="1152" loading="lazy" alt="Skrzydlata postać na tle księżyca"></a>
+        <figcaption>Skrzydlata postać na tle księżyca <span class="chamber">komora 4</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k06-promien">
+        <a href="img/galeria/k06-promien.jpg"><img src="img/galeria/k06-promien-s.jpg" width="912" height="1152" loading="lazy" alt="Promień z wiru chmur"></a>
+        <figcaption>Promień z wiru chmur <span class="chamber">komora 6</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k03-stozek">
+        <a href="img/galeria/k03-stozek.jpg"><img src="img/galeria/k03-stozek-s.jpg" width="880" height="1184" loading="lazy" alt="Granatowy stożek między drzewami"></a>
+        <figcaption>Granatowy stożek między drzewami <span class="chamber">komora 3</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k06-kanion">
+        <a href="img/galeria/k06-kanion.jpg"><img src="img/galeria/k06-kanion-s.jpg" width="912" height="1152" loading="lazy" alt="Powitanie słońca w kanionie"></a>
+        <figcaption>Powitanie słońca w kanionie <span class="chamber">komora 6</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-krysztal">
+        <a href="img/galeria/k09-krysztal.jpg"><img src="img/galeria/k09-krysztal-s.jpg" width="912" height="1152" loading="lazy" alt="Kryształ w dłoniach przy oknie"></a>
+        <figcaption>Kryształ w dłoniach przy oknie <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k18-wieniec">
+        <a href="img/galeria/k18-wieniec.jpg"><img src="img/galeria/k18-wieniec-s.jpg" width="912" height="1152" loading="lazy" alt="Twarz w wieńcu z liści"></a>
+        <figcaption>Twarz w wieńcu z liści <span class="chamber">komora 18</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k05-slonce">
+        <a href="img/galeria/k05-slonce.jpg"><img src="img/galeria/k05-slonce-s.jpg" width="848" height="1248" loading="lazy" alt="Skrzydlata twarz ze słońcem"></a>
+        <figcaption>Skrzydlata twarz ze słońcem <span class="chamber">komora 5</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k18-zrodlo">
+        <a href="img/galeria/k18-zrodlo.jpg"><img src="img/galeria/k18-zrodlo-s.jpg" width="912" height="1152" loading="lazy" alt="Światło w dłoni nad źródłem"></a>
+        <figcaption>Światło w dłoni nad źródłem <span class="chamber">komora 18</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k22-okno">
+        <a href="img/galeria/k22-okno.jpg"><img src="img/galeria/k22-okno-s.jpg" width="912" height="1152" loading="lazy" alt="Sen przy okrągłym oknie"></a>
+        <figcaption>Sen przy okrągłym oknie <span class="chamber">komora 22</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k07-twarz">
+        <a href="img/galeria/k07-twarz.jpg"><img src="img/galeria/k07-twarz-s.jpg" width="912" height="1152" loading="lazy" alt="Ognisko i twarz w bramie"></a>
+        <figcaption>Ognisko i twarz w bramie <span class="chamber">komora 7</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-dwie">
+        <a href="img/galeria/k09-dwie.jpg"><img src="img/galeria/k09-dwie-s.jpg" width="912" height="1152" loading="lazy" alt="Dwie postacie z tęczowym sercem"></a>
+        <figcaption>Dwie postacie z tęczowym sercem <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-serce-chmury">
+        <a href="img/galeria/k09-serce-chmury.jpg"><img src="img/galeria/k09-serce-chmury-s.jpg" width="912" height="1152" loading="lazy" alt="Świetliste serce w chmurach"></a>
+        <figcaption>Świetliste serce w chmurach <span class="chamber">komora 9</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k21-wzgorze">
+        <a href="img/galeria/k21-wzgorze.jpg"><img src="img/galeria/k21-wzgorze-s.jpg" width="912" height="1152" loading="lazy" alt="Orły nad wzgórzem"></a>
+        <figcaption>Orły nad wzgórzem <span class="chamber">komora 21</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k10-skala">
+        <a href="img/galeria/k10-skala.jpg"><img src="img/galeria/k10-skala-s.jpg" width="912" height="1152" loading="lazy" alt="Skalna wieża nad rzeką"></a>
+        <figcaption>Skalna wieża nad rzeką <span class="chamber">komora 10</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k18-misa">
+        <a href="img/galeria/k18-misa.jpg"><img src="img/galeria/k18-misa-s.jpg" width="912" height="1152" loading="lazy" alt="Starsza kobieta i misa wody"></a>
+        <figcaption>Starsza kobieta i misa wody <span class="chamber">komora 18</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-id="k09-owal">
+        <a href="img/galeria/k09-owal.jpg"><img src="img/galeria/k09-owal-s.jpg" width="912" height="1152" loading="lazy" alt="Kosmos w owalnym oknie"></a>
+        <figcaption>Kosmos w owalnym oknie <span class="chamber">komora 9</span></figcaption>
+      </figure>
+    </div>
+
+    <dialog class="viewer" id="viewer" aria-label="Powiększony obraz">
+      <button type="button" class="viewer-button viewer-close" id="viewer-close" aria-label="Zamknij">✕</button>
+      <button type="button" class="viewer-button viewer-prev" id="viewer-prev" aria-label="Poprzedni obraz">‹</button>
+      <button type="button" class="viewer-button viewer-next" id="viewer-next" aria-label="Następny obraz">›</button>
+      <div id="viewer-content" class="viewer-content"></div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com/SyriusM" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script src="galeria.js"></script>
+
+</body>
+</html>

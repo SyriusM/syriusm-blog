@@ -5,6 +5,8 @@
 ## Strony
 
 - [Wpisy](index.html) — spis artykułów bloga
+- [Galeria](galeria.html) — obrazy AI z możliwością oceny gwiazdkami
+- [Od wiersza do obrazu: 411 ocen i jedna lekcja o promptach](wpis-galeria-komory.html) — Karta 10 GB, wiersze z komór Ancient Arrow i setki obrazów z Fluksa. Dlaczego nowe ziarno losowe nie daje nowego obrazu i czego nie da się wyczytać z gwiazdek.
 - [freecode: opencode tylko na lokalnych modelach](wpis-freecode.html) — llama.cpp, bez chmury i abonamentu, wtyczki łapią błędy małych modeli, trening bez nadzoru
 - [Tryb Plan, który dało się obejść](wpis-plan-dziury.html) — reguły deny z gwiazdką łapały początek komendy, ale przechodziły komendy łączone przez && i interpretery
 - [Opaska Huawei Band 9 bez aplikacji Huawei: czujniki dla Sleep as Android](wpis-band9-dvlite.html) — fork Gadgetbridge, protokół DvLite, akcelerometr i tętno dla Sleep as Android
