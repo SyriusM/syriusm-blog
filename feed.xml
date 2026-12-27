@@ -24,7 +24,7 @@
     <link>https://syriusm.github.io/syriusm-blog/wpis-plan-dziury.html</link>
     <guid>https://syriusm.github.io/syriusm-blog/wpis-plan-dziury.html</guid>
     <pubDate>Wed, 18 Nov 2026 12:00:00 +0000</pubDate>
-    <description>Agent opencode w trybie Plan miał tylko czytać i pisać briefy do ~/.prompty/*.md. Reguły deny z gwiazdką łapały początek komendy — ale przechodziły komendy łączone przez && i skrypty interpreterów (python3 z heredoc). 38 reguł i piaskownica: lista zakazów to ochrona przed pomyłką, nie przed atakiem.</description>
+    <description>Agent opencode w trybie Plan miał tylko czytać i pisać briefy do ~/.prompty/*.md. Reguły deny z gwiazdką łapały początek komendy — ale przechodziły komendy łączone przez &amp;&amp; i skrypty interpreterów (python3 z heredoc). 38 reguł i piaskownica: lista zakazów to ochrona przed pomyłką, nie przed atakiem.</description>
   </item>
   <item>
     <title>freecode: opencode tylko na lokalnych modelach</title>
