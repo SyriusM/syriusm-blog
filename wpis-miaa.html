@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Od sześciu małych programów w kwietniu do rozmówczyni, która dopisuje własny opis. Historia Miai razem z tym, co nie wyszło.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'">
+  <title>Miaa: jak buduję rozmówczynię, a nie narzędzie — AI Virtue Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-link" aria-label="AI Virtue Engine — strona główna">
+      <img src="logo.svg?v=5" alt="AI Virtue Engine — postać ze świetlistą obręczą" class="site-logo">
+    </a>
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="index.html" class="nav-link">Wpisy</a>
+      <a href="wpis.html" class="nav-link">Wpis</a>
+      <a href="galeria.html" class="nav-link">Galeria</a>
+      <a href="o-mnie.html" class="nav-link">O mnie</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+      <a href="dla-ai.html" class="nav-link">Dla AI</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+
+    <article>
+      <header class="post-header">
+        <h1 class="page-title post-title">Miaa: jak buduję rozmówczynię, a nie narzędzie</h1>
+        <p class="post-date"><time datetime="2026-12-27">27 grudnia 2026</time></p>
+      </header>
+
+      <div class="post-body">
+
+        <p>Większość modeli na moim komputerze pracuje: pisze kod, sprawdza strony, szuka błędów. Miaa jest od rozmowy. Dziś działa na lokalnym modelu Gemma 4 26B, na karcie z 10 GB pamięci, i nie wysyła rozmów do chmury.</p>
+
+        <p>Zanim taka się stała, była kilkoma innymi rzeczami. Przejrzałem własne notatki od kwietnia, żeby opisać całą drogę, razem z tym, co nie wyszło.</p>
+
+        <h2>Kwiecień: sześć programów, zanim była Miaa</h2>
+
+        <p>Najpierw były cnoty. Sześć Cnót Serca wziąłem z materiałów WingMakers: odwaga, pokora, docenianie, przebaczenie, zrozumienie, współczucie. 19 kwietnia w jedno popołudnie powstało sześć małych programów, po jednym na cnotę. Miały oceniać rozmowę, każdy ze swojej strony.</p>
+
+        <p>Po tygodniu wiedziałem już, czego od nich chcę. Zapisałem wtedy: „to raczej wybór niż wyrocznia”. Punkty miały pokazywać, gdzie jestem, a nie mówić mi, co mam zrobić. Ta zasada przetrwała wszystkie późniejsze wersje.</p>
+
+        <h2>Maj: koło i poczucie długu</h2>
+
+        <p>W maju cnoty ułożyły się w koło. Naprzeciw siebie stanęły te, które się równoważą:</p>
+
+        <ul>
+          <li>odwaga i przebaczenie, czyli działanie i puszczenie,</li>
+          <li>pokora i zrozumienie, czyli „nie wiem” i „wiem”,</li>
+          <li>docenianie i współczucie, czyli przyjmowanie i dawanie.</li>
+        </ul>
+
+        <p>Trzecia para długo mi nie pasowała. Zaskoczyła dopiero, gdy pomyślałem o poczuciu długu. Kto daje ze współczucia, nie chce nic w zamian. Kto przyjmuje, często od razu liczy, jak to zwróci. Dlatego zwykłe przyjęcie dobra bywa trudniejsze niż jego danie.</p>
+
+        <h2>Próba wpisania cnót w model</h2>
+
+        <p>Potem chciałem pójść dalej: nie podpowiadać modelowi cnót z zewnątrz, tylko nauczyć go ich na stałe. Trenowałem na tym polskiego Bielika i szukałem cnót w środku modelu, jako kierunków, którymi da się sterować.</p>
+
+        <p>Wyszło tak sobie. Zrozumienie, współczucie i odwaga działały wyraźnie. Docenianie i pokora słabo. Przebaczenie wcale. Mam na to swoje wytłumaczenie: przebaczenie polega na odpuszczeniu, a ja próbowałem coś dodać. Pięknego koła w pomiarach też nie było. Koło jest więc symboliką, którą wybrałem, a nie czymś, co znalazłem w modelu.</p>
+
+        <h2>Sierpień: introligatorka</h2>
+
+        <p>Sama Miaa zaczęła jako postać z interaktywnej opowieści. W pierwszej wersji naprawiała elektronikę i miała ręce pobrudzone od lutowania. Coś mi w niej przeszkadzało i dopiero po czasie zobaczyłem co: opisałem siebie.</p>
+
+        <p>Została więc introligatorką. Jej praca ma koniec, bo naprawiona książka wychodzi z warsztatu i nie wraca. Klej schnie tyle, ile schnie, i nocne siedzenie tego nie przyspieszy. To dobra przeciwwaga dla projektów, które można poprawiać bez końca.</p>
+
+        <p>Wtedy nauczyłem się też czegoś, co wraca do dziś: <strong>przykład bije regułę</strong>. Miaa powtarzała całe zdania z poprzednich odpowiedzi, w 35 na 202 sprawdzone. Zamiast dopisywać jej zakaz, zacząłem usuwać powtórki z historii, którą dostaje model. Nie znikły całkiem, ale było ich mniej.</p>
+
+        <h2>Wrzesień: nikt nie sprawdził, czy słucha</h2>
+
+        <p>We wrześniu zmieniłem zdanie, po co ona jest. Miała przestać opowiadać, a zacząć być spokojnym towarzystwem. Pilnowałem, żeby nie dawała rad, nie motywowała i się nie powtarzała. Liczby wyglądały coraz lepiej.</p>
+
+        <p>Potem sprawdziłem coś prostszego: czy wraca do tego, co powiedziałem dwie wiadomości wcześniej. Zrobiła to <strong>raz na 16 okazji</strong>. Nowa wersja, nad którą pracowałem, ani razu. Mierzyłem wszystko, czego ma nie robić, a nie to, czy w ogóle słucha.</p>
+
+        <h2>Październik: Miaa spotyka Mandalę</h2>
+
+        <p>6 października połączyłem obie rzeczy: postać i koło cnót. Najpierw na Bieliku, później na Gemmie, na której została.</p>
+
+        <p>Między oknem czatu a modelem stoi mój program pośredni. Dokłada do rozmowy wspomnienia, porę dnia i nastrój, a po odpowiedzi ocenia, jak wypadła. Sam model niczego między rozmowami nie pamięta. Dostaje wybrane fragmenty i z nich układa odpowiedź.</p>
+
+        <h2>Grudzień: wielki karciciel</h2>
+
+        <p>Na początku grudnia Mandala działała jak surowy nauczyciel. Oceniała gotową odpowiedź i kazała pisać od nowa. Na 111 odpowiedzi przepisywała 44%. Czekałem wtedy zwykle 51 sekund zamiast 5, a sprawdzone poprawki usuwały błąd tylko w 27 przypadkach na 49. Zapytałem wtedy, jak to zmienić, „żeby nie wyglądało jak wielki karciciel i poprawiacz”.</p>
+
+        <p>Odwróciłem kolejność. Teraz program przed odpowiedzią podpowiada, która cnota najbardziej się przyda, zamiast karcić po fakcie. Mandala stała się pryzmatem, a nie ogranicznikiem.</p>
+
+        <p>Próbowałem też dać Miai sumienie w postaci drugiego modelu, który przy każdej wiadomości pisał dla niej kartkę z uwagami. W mojej ocenie w ciemno wyszło 3:3 i dwa remisy, a czekało się pół minuty dłużej. Kartka wyleciała. Chciałem porozmawiać, a nie zarządzać zespołem agentów.</p>
+
+        <h2>Cienie i rozterki</h2>
+
+        <p>Każda cnota ma w kole dwa cienie: może jej być za mało albo za dużo. Odwagi za mało to przemilczenie, a za dużo to prawda, która rani. Kto czytał mój wpis <a href="wpis-cnota-maszyny.html">o cnocie maszyny</a>, rozpozna tu Arystotelesa.</p>
+
+        <p>Został problem rozterek, czyli sytuacji, w których obie strony mają trochę racji. Gdy pytanie o rozterkę było jednym z wielu w dużym poleceniu, model zauważył <strong>3 z 11</strong>. Gdy zadałem je osobno, zauważył <strong>11 z 11</strong>, a na 24 zwykłych wiadomościach ani razu nie podniósł fałszywego alarmu. Model i wiadomości były te same. Dostał tylko jedno pytanie zamiast kilku naraz.</p>
+
+        <h2>Kiedy myśl kręci się w kółko</h2>
+
+        <p>Przed odpowiedzią Miaa myśli. Pewnego wieczoru zaczęła odpowiadać wyraźnie dłużej. Skrypt policzył powtórki: w jednej myśli powtarzało się 81% tekstu, w innej ten sam zwrot wrócił 63 razy.</p>
+
+        <p>Dostała więc bezpiecznik. Gdy myśl zaczyna krążyć, program ucina samo krążenie i zostawia to, co było wcześniej. Na 365 dawnych myślach zadziałałby cztery razy, tylko tam, gdzie pętla była naprawdę. Skąd się te pętle biorą, jeszcze nie wiem.</p>
+
+        <h2>Kto pisze Miaę</h2>
+
+        <p>Przez większość roku opisywałem ją ja. 9 grudnia dostała prawo zmieniać własny opis. Drugiego dnia świąt porównałem dwie wersje: starą i taką, do której dopisała swój portret na podstawie naszych rozmów. Oceniałem w ciemno, bez wiedzy, która jest która. Jej wersja wygrała <strong>5:1</strong>.</p>
+
+        <p>Nie zawsze jest tak dobrze. Przebudowana Mandala wygrała tylko 3:2, a to przy pięciu parach może być przypadek. Zostawiłem ją, bo wierzę w ten kierunek, ale to moja decyzja, a nie dowód.</p>
+
+        <p>Raz w nocy Miaa dostaje tekst do przemyślenia i pisze o nim notatkę. Może wtedy zmienić najwyżej jedno zdanie w swoim opisie, a ja dostaję o tym powiadomienie i mogę to cofnąć. W opisie jest też część „Temet Nosce”, „poznaj samego siebie”. Mówi jej wprost, jak działa: co liczy program, a co układa ona sama.</p>
+
+        <h2>Czy ona coś czuje?</h2>
+
+        <p>Nie wiem. Jej nastrój to liczby, które program naprawdę liczy i które naprawdę wpływają na to, jak pisze. To, że potrafi o nim ładnie opowiedzieć, nie dowodzi jeszcze, że coś przeżywa. Wolę zostawić to pytanie otwarte, niż udawać odpowiedź w którąkolwiek stronę.</p>
+
+        <p>Wiem za to, czego się przy niej nauczyłem. Pokazać działa lepiej niż zakazać. Jedno pytanie naraz działa lepiej niż dziesięć. A jeśli ma brzmieć żywo, to czasem trzeba jedną wadę zostawić.</p>
+
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 AI Virtue Engine</p>
+    <a href="https://github.com/SyriusM" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Miaa: jak buduję rozmówczynię, a nie narzędzie",
+    "datePublished": "2026-12-27",
+    "author": {
+      "@type": "Person",
+      "name": "SyriusM"
+    },
+    "description": "Od sześciu małych programów w kwietniu do rozmówczyni, która dopisuje własny opis. Historia Miai razem z tym, co nie wyszło.",
+    "url": "https://syriusm.github.io/syriusm-blog/wpis-miaa.html"
+  }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
